@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+title DS-G02-01 — Despachar Viatura (UC-G02-01)
+
+actor "Médico\nRegulador" as Reg
+participant "Sistema G2" as Sis
+participant "Viatura" as Viat
+participant "Equipe" as Eq
+participant "Despacho" as Desp
+participant "G3\nTelemedicina" as G3
+participant "G6\nAuditoria" as G6
+actor "Equipe de\nIntervenção" as EqInt
+
+note over Sis : evento chamado_classificado (C1) já recebido
+alt FE-03: prioridade ausente no evento
+  Sis -> Reg : alerta de inconsistência na triagem
+  note right of Sis : chamado fica em "Em Triagem"\naté regularização pelo G1
+else prioridade válida
+  Reg -> Sis : 1. seleciona chamado na fila\n(ordenada por prioridade)
+  Sis -> Viat : 2. verificar disponibilidade (UC-G02-05)\nestado Disponível
+  Sis -> Eq : equipe completa? (RN-03)
+  alt FE-01: nenhuma viatura compatível
+    Sis -> Reg : alerta crítico de indisponibilidade de frota
+    note right of Sis : chamado volta à fila prioritária\nContinua em DS-G02-04
+  else há viatura compatível
+    Sis --> Reg : 3. recomenda tipo (USA ou USB)\nordenado por distância
+    Reg -> Sis : 4. seleciona viatura\ne registra justificativa
+    opt FA-01: viatura diferente da recomendada
+      Sis -> Reg : exige justificativa clínica
+      Reg -> Sis : informa justificativa e confirma
+    end
+    Sis -> Viat : 5. bloquear viatura (exclusivo, RN-04)
+    alt FE-02: viatura já alocada por outro regulador
+      Viat --> Sis : conflito de estado
+      Sis -> Reg : notifica alocação concorrente\ne atualiza lista de disponíveis
+      note right of Sis : nenhum despacho é criado;\nchamado segue na fila
+    else bloqueio obtido
+      Sis -> Viat : estado = Deslocando para Sinistro
+      Sis -> Desp : criar despacho\n(chamado_id, viatura, equipe, justificativa)
+      Desp --> Sis : despacho_id
+      Sis ->> G3 : 6. despacho_ativo (C2)
+      Sis ->> G6 : VIATURA_DESPACHADA (C5)
+      Sis -> EqInt : 7. notifica dados da ocorrência
+      Sis --> Reg : confirma o despacho
+    end
+  end
+end
+@enduml

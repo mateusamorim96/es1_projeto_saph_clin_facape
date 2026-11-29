@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+title Máquina de Estados — Viatura (RF-G02-05)
+
+state "Disponível" as Disp
+state "Deslocando para Sinistro" as Desl
+state "No Local" as Local
+state "Em Trânsito p/ Hospital" as Trans
+state "Em Descontaminação/Reposição" as Desc
+
+[*] --> Disp
+
+Disp --> Desl : despacho confirmado\n[equipe completa e sem despacho ativo]\n/ publicar despacho_ativo (C2) e\nVIATURA_DESPACHADA (C5)
+Desl --> Local : chegada ao local registrada
+Desl -[dashed]-> Disp : cancelamento justificado\npelo Médico Regulador
+Local --> Trans : início do transporte\nao hospital
+Local --> Desc : atendimento concluído no local\n/ encerrar despacho e publicar\nATENDIMENTO_ENCERRADO (C5)
+Trans --> Desc : entrega hospitalar\n/ encerrar despacho e publicar\nATENDIMENTO_ENCERRADO (C5)
+Desc --> Disp : higienização e reposição concluídas
+
+note right of Desc
+  Bloqueada para novos despachos
+  até a liberação.
+end note
+
+note bottom of Disp
+  Cada transição é registrada em HistoricoEstadoViatura.
+  Não é permitido pular etapas.
+  A transição tracejada deve ser confirmada
+  com o grupo (UC-G02-03, FE-01).
+end note
+@enduml

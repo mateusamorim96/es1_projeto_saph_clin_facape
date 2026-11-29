@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+title DS-G02-04 — Indisponibilidade de Frota (RF-G02-07; UC-G02-01 FE-01 e UC-G02-02 FE-01)
+
+actor "Médico\nRegulador" as Reg
+participant "Sistema G2" as Sis
+participant "RegistroIndisponibilidade" as Reg2
+participant "Base" as Base
+participant "G3\nTelemedicina" as G3
+
+note over Sis : nenhuma viatura compatível disponível\n(Disponível e com equipe completa)
+Sis -> Reg : alerta crítico de indisponibilidade
+Sis --> Reg : oferece as condutas possíveis
+Reg -> Sis : registra ciência, conduta e\njustificativa (obrigatória)
+Sis -> Reg2 : criar registro\n(chamado_id, tipo requerido, conduta, justificativa)
+Reg2 --> Sis : registro salvo no histórico operacional
+alt conduta: teleorientação ampliada
+  Sis ->> G3 : redireciona o chamado para\nteleorientação ampliada
+else conduta: redirecionar frota de outra base
+  Sis -> Base : buscar viaturas disponíveis em outras bases
+  Base --> Sis : viaturas candidatas
+  note right of Sis : retorna ao passo 2 de DS-G02-01
+else conduta: alterar tipo de suporte
+  note right of Sis : retorna ao passo 3 de DS-G02-01,\ncom justificativa
+else conduta: aguardar na fila
+  note right of Sis : chamado permanece na fila prioritária\nsem viatura alocada
+end
+@enduml

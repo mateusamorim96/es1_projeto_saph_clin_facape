@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+title DS-G02-03 — Encerrar Atendimento (UC-G02-03)
+
+actor "Equipe de\nIntervenção" as EqInt
+participant "Sistema G2" as Sis
+participant "Despacho" as Desp
+participant "Viatura" as Viat
+participant "G6\nAuditoria" as G6
+actor "Médico\nRegulador" as Reg
+
+EqInt -> Sis : 1. encerrar atendimento\n(desfecho)
+note right of Sis : FA-01: se o desfecho é "concluído no local",\nnão exige unidade hospitalar de destino
+Sis -> Desp : 2. despacho está ativo?
+Sis -> Viat : viatura em No Local ou\nEm Trânsito p/ Hospital?
+alt FE-01: viatura ainda em Deslocando para Sinistro
+  Sis --> EqInt : bloqueia o encerramento\n(chegada ao local não registrada)
+  note right of Sis : orienta registrar a chegada ou pedir\ncancelamento justificado ao Regulador;\ndespacho continua ativo
+else estado válido para encerrar
+  Sis -> Desp : 3. status = Encerrado\nregistra encerrado_em
+  Sis -> Viat : 4. estado = Em Descontaminação/Reposição\n(bloqueada para novas alocações)
+  Sis ->> G6 : 5. ATENDIMENTO_ENCERRADO (C5)
+  Sis -> Reg : atualiza painel de frota
+  Sis --> EqInt : confirma o encerramento
+end
+@enduml
