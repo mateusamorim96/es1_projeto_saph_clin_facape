@@ -1,0 +1,33 @@
+@startsalt wf-g06-02-indicadores-alertas
+' WF-G06-02 — Painel de Indicadores e Alertas de Compliance (desktop) · UC-G06-04 / UC-G06-10
+title WF-G06-02 — Indicadores e Alertas de Compliance (desktop)
+{+
+  {/ Trilha de Auditoria | <b>Indicadores</b> | Alertas (3) | Acessos a Prontuário | Perfis }
+  ==
+  { Período | ^Últimas 24 h^ | Plantão | ^Todos os plantões^ | . | Última atualização: 08:45 (janela de 15 min) }
+  ==
+  {#
+    <b>Indicador</b> | <b>Valor</b> | <b>Limiar</b> | <b>Base</b> | <b>Situação</b>
+    Tempo de resposta (P90) | 14 min | 20 min | 212 chamados | OK
+    Tempo chamado→leito (P90, RN-12) | 71 min | 90 min | 48 chamados (5 incompletos) | OK
+    Tempo porta-leito (P90) | 23 min | 20 min | 48 chamados | <color:red>ACIMA</color>
+    Taxa de reserva negada | 12,5% | 10% | 6 de 48 pedidos | <color:red>ACIMA</color>
+    Ocupação da Sala Vermelha | 83% | 90% | 10 de 12 leitos | OK
+    Consumo de controlados / 1.000 atend. | 310 | . | 66 dispensações | informativo
+    Reclassificações por plantão | 4 | 8 | plantão diurno | OK
+    Classificação acima de 4 min (RN-01) | 3 | 0 | 212 chamados | <color:red>ACIMA</color>
+  }
+  { [ Ver eventos de base do indicador ] }
+  ==
+  { <b>Alertas de compliance abertos</b> | . | Filtro | ^Todos os estados^ }
+  {#
+    <b>Gerado em</b> | <b>Tipo</b> | <b>Severidade</b> | <b>Estado</b> | <b>Responsável</b> | <b>Ação</b>
+    08:40 | DIVERGENCIA_ESTOQUE (maleta M-12) | CRITICA | Aberto | — | [ Assumir ]
+    08:15 | RESERVA_NEGADA_ACIMA_LIMIAR | ALTA | EmAnalise | U-301 | [ Abrir ]
+    07:58 | ACESSO_SEM_VINCULO (U-512) | ALTA | Aberto | — | [ Assumir ]
+  }
+  ..
+  { <b>Parecer</b> (obrigatório para encerrar) | "                                        " }
+  { ( ) Procedente | ( ) Improcedente | . | [ Registrar parecer e encerrar ] }
+}
+@endsalt

@@ -1,0 +1,61 @@
+@startuml diagrama-casos-de-uso
+' G06 — Auditoria, Compliance e Indicadores
+' Diagrama de casos de uso do módulo M4 (fonte editável)
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title SAPH-Clin · M4 — Casos de uso do G06
+
+actor "Módulo de origem\n(G1–G5)" as Origem <<sistema>>
+actor "Relógio do sistema" as Relogio <<sistema>>
+actor Auditor
+actor Administrador
+actor MedicoRegulador
+actor EquipeIntervencao
+
+rectangle "G06 — Auditoria, Compliance e Indicadores" {
+  usecase "UC-G06-01\nRegistrar Evento Sensível" as UC01
+  usecase "UC-G06-02\nConsultar Trilha de Auditoria" as UC02
+  usecase "UC-G06-03\nAssinar Conduta Excepcional\nou Termo de Recusa" as UC03
+  usecase "UC-G06-04\nCalcular Indicadores\nOperacionais" as UC04
+  usecase "UC-G06-05\nAuditar Acesso a Prontuário" as UC05
+  usecase "UC-G06-06\nValidar Integridade\ndo Evento" as UC06
+  usecase "UC-G06-07\nVerificar Perfil de Acesso" as UC07
+  usecase "UC-G06-08\nEmitir Alerta de Compliance" as UC08
+  usecase "UC-G06-09\nExportar Relatório\nde Conformidade" as UC09
+  usecase "UC-G06-10\nTratar Alerta de Compliance" as UC10
+  usecase "UC-G06-11\nManter Perfil de Acesso" as UC11
+}
+
+Origem --> UC01
+Relogio --> UC04
+Auditor --> UC02
+Auditor --> UC05
+Auditor --> UC10
+Auditor --> UC04
+Administrador --> UC11
+MedicoRegulador --> UC03
+EquipeIntervencao --> UC03
+
+UC01 ..> UC06 : <<include>>
+UC02 ..> UC07 : <<include>>
+UC03 ..> UC07 : <<include>>
+UC05 ..> UC07 : <<include>>
+UC11 ..> UC07 : <<include>>
+
+UC09 ..> UC02 : <<extend>>\n[auditor solicita\nexportação]
+UC08 ..> UC01 : <<extend>>\n[violação detectada\nna validação]
+UC08 ..> UC04 : <<extend>>\n[indicador cruza\nlimiar]
+UC08 ..> UC05 : <<extend>>\n[acesso sem vínculo\nde atendimento]
+
+note bottom of UC11
+  Cada UC deste módulo, ao concluir,
+  também gera evento na própria trilha
+  (TRILHA_CONSULTADA, ASSINATURA_REGISTRADA,
+  ALERTA_COMPLIANCE, PERFIL_ALTERADO).
+end note
+@enduml

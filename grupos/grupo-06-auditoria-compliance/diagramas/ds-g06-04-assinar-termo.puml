@@ -1,0 +1,62 @@
+@startuml ds-g06-04-assinar-termo
+' DS-G06-04 — Assinar conduta excepcional / termo de recusa · UC-G06-03
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-04 — Assinar Conduta Excepcional ou Termo de Recusa
+
+actor MedicoRegulador as Medico
+actor EquipeIntervencao as Equipe
+boundary "Tela de\nAssinatura" as Tela
+control "Controle de\nAcesso" as Acesso
+control "Serviço de\nAssinatura" as Servico
+entity "TermoAssinatura" as Termo
+database "Trilha de\nAuditoria" as Trilha
+
+== Conduta excepcional (MedicoRegulador) ==
+Medico -> Tela : abrir termo (chamado_id, resumo da conduta)
+Tela -> Acesso : autorizar(médico, ASSINAR_CONDUTA)
+Acesso --> Tela : autorizado (UC-G06-07 <<include>>)
+Tela -> Servico : criarTermo(CONDUTA_EXCEPCIONAL, chamado_id, resumo)
+Servico -> Termo : criar (estado = AguardandoAssinaturas)\nhash_conteudo = resumo(conteúdo)
+Medico -> Tela : assinar com certificado (nível QUALIFICADA)
+Tela -> Servico : registrarAssinatura(termo_id, MEDICO_REGULADOR)
+Servico -> Termo : anexar AssinaturaDigital
+Servico -> Termo : estaCompleto()?
+Termo --> Servico : sim
+Servico -> Termo : estado = Concluido
+Servico -> Trilha : anexar(ASSINATURA_REGISTRADA, termo_id, chamado_id)
+Servico --> Tela : termo concluído
+
+== Termo de recusa (paciente consciente + testemunha · RN-10) ==
+Equipe -> Tela : abrir termo de recusa (chamado_id, prontuario_id)
+Tela -> Acesso : autorizar(equipe, REGISTRAR_RECUSA)
+Acesso --> Tela : autorizado
+Tela -> Servico : criarTermo(RECUSA_ATENDIMENTO, ...)
+Servico -> Termo : criar (AguardandoAssinaturas)
+Equipe -> Tela : coletar assinatura do PACIENTE (nível SIMPLES ou AVANCADA)
+Tela -> Servico : registrarAssinatura(PACIENTE)
+Servico -> Termo : anexar AssinaturaDigital
+Servico -> Termo : estaCompleto()?
+Termo --> Servico : não — falta TESTEMUNHA
+Servico --> Tela : pendência: testemunha
+
+alt testemunha disponível
+  Equipe -> Tela : coletar assinatura da TESTEMUNHA
+  Tela -> Servico : registrarAssinatura(TESTEMUNHA)
+  Servico -> Termo : anexar AssinaturaDigital
+  Servico -> Termo : estado = Concluido
+  Servico -> Trilha : anexar(RECUSA_ASSINADA)
+  Servico --> Tela : termo concluído
+else sem testemunha (FE-02)
+  Equipe -> Tela : encerrar sem testemunha
+  Servico -> Termo : estado = Incompleto (motivo registrado)
+  Servico -> Trilha : anexar(RECUSA_ASSINADA, resultado = NEGADO,\njustificativa)
+  Servico --> Tela : NEGADO — termo não pode ser concluído (RF-G06-12)
+end
+
+== Certificado inválido ou expirado (FE-01) ==
+Medico -> Tela : assinar com certificado expirado
+Tela -> Servico : registrarAssinatura(...)
+Servico -> Trilha : anexar(ASSINATURA_REGISTRADA, resultado = ERRO)
+Servico --> Tela : NEGADO — certificado inválido
+@enduml

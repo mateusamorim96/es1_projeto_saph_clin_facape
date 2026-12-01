@@ -1,0 +1,36 @@
+@startuml ds-g06-07-tratar-alerta
+' DS-G06-07 — Tratar alerta de compliance · UC-G06-10
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-07 — Tratar Alerta de Compliance
+
+actor Auditor
+boundary "Painel de\nAlertas" as Painel
+control "Gestor de\nAlertas" as Gestor
+entity "AlertaCompliance" as Alerta
+database "Trilha de\nAuditoria" as Trilha
+
+Auditor -> Painel : assumir alerta A-77
+Painel -> Gestor : assumir(A-77, auditor)
+Gestor -> Alerta : auditor é ator de alguma evidência?
+alt auditor envolvido no fato (FE-02)
+  Alerta --> Gestor : sim
+  Gestor --> Painel : NEGADO — conflito de interesse
+else sem conflito
+  Alerta --> Gestor : não
+  Gestor -> Alerta : estado = EmAnalise, responsavel_id = auditor
+  Gestor --> Painel : alerta em análise
+  Auditor -> Painel : consultar evidências
+  note right of Painel : UC-G06-02 com finalidade\nAPURACAO_DE_ALERTA
+  Auditor -> Painel : parecer + Procedente/Improcedente
+  Painel -> Gestor : encerrar(A-77, parecer, decisão)
+  alt parecer vazio (FE-01)
+    Gestor --> Painel : NEGADO — parecer obrigatório
+  else parecer preenchido
+    Gestor -> Alerta : estado = Procedente ou Improcedente
+    Gestor -> Alerta : estado = Encerrado, encerrado_em = agora
+    Gestor -> Trilha : anexar(ALERTA_ENCERRADO, alerta_id, decisão)
+    Gestor --> Painel : alerta encerrado
+  end
+end
+@enduml

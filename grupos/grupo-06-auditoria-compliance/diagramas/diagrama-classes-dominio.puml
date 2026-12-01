@@ -1,0 +1,266 @@
+@startuml diagrama-classes-dominio
+' G06 — Diagrama de classes de domínio (fonte editável)
+' Entidades de outros grupos aparecem apenas como identificador (atributo *_id).
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+hide empty methods
+title SAPH-Clin · M4 — Classes de domínio do G06
+
+' ---------- Enumerações ----------
+enum TipoEvento {
+  REGULACAO
+  DESPACHO
+  DISPENSACAO
+  RESERVA
+  ACESSO
+  ASSINATURA
+  COMPLIANCE
+}
+enum ResultadoEvento {
+  SUCESSO
+  NEGADO
+  ERRO
+}
+enum Papel {
+  TASI
+  MedicoRegulador
+  EquipeIntervencao
+  FarmaceuticoHospitalar
+  EquipeReceptora
+  Auditor
+  Administrador
+  Sistema
+}
+enum TipoTermo {
+  CONDUTA_EXCEPCIONAL
+  RECUSA_ATENDIMENTO
+}
+enum NivelAssinatura {
+  QUALIFICADA
+  AVANCADA
+  SIMPLES
+}
+enum PapelSignatario {
+  MEDICO_REGULADOR
+  PACIENTE
+  RESPONSAVEL_LEGAL
+  TESTEMUNHA
+}
+enum FinalidadeConsulta {
+  AUDITORIA_INTERNA
+  APURACAO_DE_ALERTA
+  REQUISICAO_JUDICIAL
+  FISCALIZACAO_SANITARIA
+  DIREITO_DO_TITULAR
+}
+enum TipoAlerta {
+  DIVERGENCIA_ESTOQUE
+  RESERVA_NEGADA_ACIMA_LIMIAR
+  ACESSO_SEM_VINCULO
+  CLASSIFICACAO_FORA_DO_PRAZO
+  TENTATIVA_ALTERACAO_EVENTO
+  CONFLITO_DE_IDEMPOTENCIA
+  QUEBRA_DE_ENCADEAMENTO
+}
+enum Severidade {
+  BAIXA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+' ---------- Trilha de auditoria ----------
+class EventoAuditoria <<imutável>> {
+  + evento_id : Identificador {único}
+  + codigo_evento : CodigoEvento
+  + tipo : TipoEvento
+  + ator_id : Referencia
+  + papel : Papel
+  + entidade : Texto
+  + entidade_id : Referencia
+  + chamado_id : Referencia [0..1]
+  + ocorrido_em : DataHora
+  + recebido_em : DataHora
+  + resultado : ResultadoEvento
+  + justificativa : Texto [0..1]
+  + modulo_origem : Texto
+  + versao_contrato : Texto
+  + sequencia : Inteiro {único, crescente}
+  + hash_anterior : Texto
+  + hash_evento : Texto
+  --
+  + verificarEncadeamento() : Booleano
+}
+
+class CodigoEvento {
+  + codigo : Texto {único}
+  + descricao : Texto
+  + modulo_dono : Texto
+  + exige_justificativa : Booleano
+  + exige_chamado : Booleano
+  + motivo_sensibilidade : Texto
+}
+
+class RetificacaoEvento {
+  + motivo : Texto
+}
+
+class ConsultaTrilha {
+  + consulta_id : Identificador
+  + solicitante_id : Referencia
+  + finalidade : FinalidadeConsulta
+  + filtro_chamado_id : Referencia [0..1]
+  + filtro_ator_id : Referencia [0..1]
+  + periodo_inicio : DataHora
+  + periodo_fim : DataHora
+  + realizada_em : DataHora
+  + total_resultados : Inteiro
+}
+
+class RelatorioConformidade {
+  + relatorio_id : Identificador
+  + gerado_em : DataHora
+  + hash_relatorio : Texto
+  + integridade_verificada : Booleano
+}
+
+' ---------- Assinatura ----------
+class TermoAssinatura {
+  + termo_id : Identificador
+  + tipo : TipoTermo
+  + chamado_id : Referencia
+  + prontuario_id : Referencia [0..1]
+  + resumo_conduta : Texto
+  + hash_conteudo : Texto
+  + estado : EstadoTermo
+  + criado_em : DataHora
+  + concluido_em : DataHora [0..1]
+  --
+  + assinaturasExigidas() : PapelSignatario[*]
+  + estaCompleto() : Booleano
+}
+
+class AssinaturaDigital <<imutável>> {
+  + assinatura_id : Identificador
+  + signatario_id : Referencia [0..1]
+  + nome_signatario : Texto
+  + papel_signatario : PapelSignatario
+  + nivel : NivelAssinatura
+  + certificado_ref : Texto [0..1]
+  + hash_assinado : Texto
+  + assinado_em : DataHora
+}
+
+' ---------- Acesso ----------
+class PerfilAcesso {
+  + perfil_id : Identificador
+  + papel : Papel
+  + nome : Texto
+  + exige_vinculo_atendimento : Booleano
+  + vigencia_inicio : Data
+  + vigencia_fim : Data [0..1]
+  + ativo : Booleano
+}
+
+class Permissao {
+  + recurso : Texto
+  + acao : Texto
+  + finalidades : FinalidadeConsulta[*]
+}
+
+' ---------- Indicadores ----------
+abstract class Indicador {
+  + indicador_id : Identificador
+  + codigo : Texto {único}
+  + nome : Texto
+  + unidade : Texto
+  + janela_atualizacao_min : Inteiro = 15
+  + limiar_alerta : Decimal [0..1]
+  + sentido_limiar : Texto
+  --
+  + {abstract} calcular(periodo) : MedicaoIndicador
+}
+
+class IndicadorTempo {
+  + codigo_evento_inicio : Texto
+  + codigo_evento_fim : Texto
+  + percentil : Inteiro = 90
+}
+
+class IndicadorTaxa {
+  + codigo_evento_numerador : Texto
+  + codigo_evento_denominador : Texto
+  + fator : Inteiro = 1
+}
+
+class MedicaoIndicador {
+  + medicao_id : Identificador
+  + periodo_inicio : DataHora
+  + periodo_fim : DataHora
+  + valor : Decimal
+  + qtde_eventos_base : Inteiro
+  + qtde_casos_incompletos : Inteiro
+  + calculada_em : DataHora
+}
+
+' ---------- Compliance ----------
+class AlertaCompliance {
+  + alerta_id : Identificador
+  + tipo : TipoAlerta
+  + severidade : Severidade
+  + descricao : Texto
+  + estado : EstadoAlerta
+  + gerado_em : DataHora
+  + responsavel_id : Referencia [0..1]
+  + parecer : Texto [0..1]
+  + encerrado_em : DataHora [0..1]
+}
+
+' ---------- Relacionamentos ----------
+Indicador <|-- IndicadorTempo
+Indicador <|-- IndicadorTaxa
+EventoAuditoria <|-- RetificacaoEvento
+
+EventoAuditoria "*" --> "1" CodigoEvento : classificado por >
+RetificacaoEvento "0..*" --> "1" EventoAuditoria : retifica >
+
+ConsultaTrilha "*" --> "*" EventoAuditoria : retorna >
+ConsultaTrilha "1" *-- "0..1" RelatorioConformidade : exporta >
+ConsultaTrilha "*" --> "1" PerfilAcesso : autorizada por >
+
+TermoAssinatura "1" *-- "1..*" AssinaturaDigital : contém >
+AssinaturaDigital "1" --> "1" EventoAuditoria : gera ASSINATURA_REGISTRADA >
+
+PerfilAcesso "1" *-- "1..*" Permissao
+
+Indicador "1" *-- "0..*" MedicaoIndicador : produz >
+MedicaoIndicador "*" --> "1..*" EventoAuditoria : calculada a partir de >
+
+AlertaCompliance "*" --> "1..*" EventoAuditoria : evidenciado por >
+AlertaCompliance "*" --> "0..1" MedicaoIndicador : disparado por >
+
+
+' ---------- Uso das enumerações (ligações de dependência) ----------
+EventoAuditoria ..> TipoEvento
+EventoAuditoria ..> ResultadoEvento
+EventoAuditoria ..> Papel
+TermoAssinatura ..> TipoTermo
+AssinaturaDigital ..> NivelAssinatura
+AssinaturaDigital ..> PapelSignatario
+ConsultaTrilha ..> FinalidadeConsulta
+AlertaCompliance ..> TipoAlerta
+AlertaCompliance ..> Severidade
+
+note right of EventoAuditoria
+  Sem operação de alteração ou exclusão (RN-09, ADR-G06-01).
+  Correção = novo RetificacaoEvento que referencia o original.
+  Não armazena conteúdo clínico, só identificadores (ADR-G06-02).
+  chamado_id e codigo_evento: extensão C5 v1.1 (ADR-G06-03).
+end note
+
+note bottom of TermoAssinatura
+  CONDUTA_EXCEPCIONAL: 1 assinatura QUALIFICADA do MEDICO_REGULADOR.
+  RECUSA_ATENDIMENTO: PACIENTE (ou RESPONSAVEL_LEGAL) + TESTEMUNHA (RN-10).
+  Ver ADR-G06-05.
+end note
+@enduml

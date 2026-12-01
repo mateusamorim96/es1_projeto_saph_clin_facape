@@ -1,0 +1,52 @@
+@startuml ds-g06-03-consultar-trilha-e-exportar
+' DS-G06-03 — Consultar trilha e exportar relatório · UC-G06-02 + UC-G06-07 + UC-G06-09
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-03 — Consultar Trilha de Auditoria e Exportar Relatório
+
+actor Auditor
+boundary "Painel de\nAuditoria" as Painel
+control "Controle de\nAcesso" as Acesso
+entity "PerfilAcesso" as Perfil
+control "Serviço de\nConsulta" as Consulta
+database "Trilha de\nAuditoria" as Trilha
+
+Auditor -> Painel : filtros (chamado_id, ator_id,\nperíodo de até 30 dias) + finalidade
+activate Painel
+group UC-G06-07 Verificar Perfil de Acesso <<include>>
+  Painel -> Acesso : autorizar(auditor, CONSULTAR_TRILHA, finalidade)
+  Acesso -> Perfil : obter perfil vigente(auditor)
+  Perfil --> Acesso : Auditor, permissões
+end
+
+alt autorizado
+  Acesso --> Painel : autorizado
+  Painel -> Consulta : consultar(filtros)
+  activate Consulta
+  Consulta -> Trilha : eventos por filtro, ordem de sequencia
+  Trilha --> Consulta : lista de EventoAuditoria
+  Consulta -> Trilha : anexar(TRILHA_CONSULTADA:\nsolicitante, filtros, finalidade, total)
+  note right : a própria consulta vira evento\n(RF-G06-08, LGPD art. 37)
+  Consulta --> Painel : resultados (em até 5 s, RNF-G06-01)
+  deactivate Consulta
+  Painel --> Auditor : linha do tempo do chamado
+
+  opt UC-G06-09 Exportar Relatório de Conformidade <<extend>>
+    Auditor -> Painel : exportar relatório
+    Painel -> Consulta : exportar(consulta_id)
+    activate Consulta
+    Consulta -> Trilha : verificarEncadeamento(intervalo)
+    Trilha --> Consulta : íntegro
+    Consulta -> Consulta : gerar RelatorioConformidade\n+ hash_relatorio
+    Consulta -> Trilha : anexar(RELATORIO_EXPORTADO)
+    Consulta --> Painel : relatório + hash de verificação
+    deactivate Consulta
+    Painel --> Auditor : arquivo do relatório
+  end
+else perfil sem permissão ou finalidade incompatível
+  Acesso --> Painel : negado
+  Painel -> Trilha : anexar(TRILHA_CONSULTADA, resultado = NEGADO)
+  Painel --> Auditor : acesso negado (motivo)
+end
+deactivate Painel
+@enduml

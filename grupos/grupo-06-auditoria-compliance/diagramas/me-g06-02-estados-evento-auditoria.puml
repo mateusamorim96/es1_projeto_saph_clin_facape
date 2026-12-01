@@ -1,0 +1,23 @@
+@startuml me-g06-02-estados-evento-auditoria
+' Máquina de estados — recepção do evento sensível até a trilha
+!pragma layout smetana
+title Máquina de estados — Recepção de EventoAuditoria
+
+state Recebido
+state EmValidacao
+state Rejeitado
+state Duplicado
+state Conflitante
+state Registrado : imutável — não há transição\npara alteração ou exclusão
+
+[*] --> Recebido : evento_sensivel (C5)
+Recebido --> EmValidacao : / registrar recebido_em
+EmValidacao --> Rejeitado : campo ausente, campo clínico\nou código desconhecido
+EmValidacao --> Duplicado : evento_id existe\n[conteúdo idêntico]
+EmValidacao --> Conflitante : evento_id existe\n[conteúdo divergente]
+EmValidacao --> Registrado : válido\n/ anexar com hash encadeado
+Rejeitado --> [*] : origem corrige e reenvia
+Duplicado --> [*] : confirma SUCESSO\nsem novo registro
+Conflitante --> [*] : / alerta CONFLITO_DE_IDEMPOTENCIA
+Registrado --> [*] : retificação = novo evento\nque referencia o original
+@enduml

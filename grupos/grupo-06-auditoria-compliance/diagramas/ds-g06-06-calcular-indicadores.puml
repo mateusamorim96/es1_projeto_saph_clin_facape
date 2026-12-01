@@ -1,0 +1,39 @@
+@startuml ds-g06-06-calcular-indicadores
+' DS-G06-06 — Calcular indicadores e alertar por limiar · UC-G06-04 + UC-G06-08
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-06 — Calcular Indicadores Operacionais
+
+actor "Relógio do sistema" as Relogio
+control "Motor de\nIndicadores" as Motor
+entity "Indicador" as Ind
+database "Trilha de\nAuditoria" as Trilha
+entity "MedicaoIndicador" as Med
+control "Gestor de\nAlertas" as Alertas
+
+Relogio -> Motor : disparo da janela (a cada 15 min)
+loop para cada Indicador ativo
+  Motor -> Ind : obter definição (eventos de início/fim\nou numerador/denominador)
+  Motor -> Trilha : eventos do período (por codigo_evento\ne chamado_id)
+  Trilha --> Motor : eventos
+  alt IndicadorTempo (ex.: tempo chamado→leito, RN-12)
+    Motor -> Motor : parear início/fim por chamado_id\n(ordenar por ocorrido_em, não por recebido_em)
+    Motor -> Motor : chamados sem evento de fim =\ncasos incompletos (fora do percentil)
+  else IndicadorTaxa (ex.: reserva negada)
+    Motor -> Motor : numerador ÷ denominador × fator
+    Motor -> Motor : denominador = 0 → valor indefinido,\nsem alerta
+  end
+  Motor -> Med : criar medição (valor, qtde_eventos_base,\nqtde_casos_incompletos)
+  opt valor cruza limiar_alerta (UC-G06-08 <<extend>>)
+    Motor -> Alertas : emitir(tipo, severidade, medicao_id)
+    Alertas -> Trilha : anexar(ALERTA_COMPLIANCE)
+  end
+end
+
+== Regra especial: divergência de estoque (G5) ==
+Motor -> Trilha : CONTROLADO_DISPENSADO (baixa por lote)\nvs. CONSUMO_REGISTRADO (campo), por maleta
+alt diferença diferente de zero para item controlado
+  Motor -> Alertas : emitir(DIVERGENCIA_ESTOQUE, CRITICA)
+  Alertas -> Trilha : anexar(ALERTA_COMPLIANCE)
+end
+@enduml

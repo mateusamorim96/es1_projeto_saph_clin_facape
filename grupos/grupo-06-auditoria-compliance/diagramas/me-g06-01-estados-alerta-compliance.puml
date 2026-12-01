@@ -1,0 +1,24 @@
+@startuml me-g06-01-estados-alerta-compliance
+' Máquina de estados — ciclo de vida do AlertaCompliance (ciclo central do G06)
+!pragma layout smetana
+title Máquina de estados — AlertaCompliance
+
+state Aberto : entry / notificar auditores de plantão
+state EmAnalise
+state Escalado : entry / notificar Administrador
+state Procedente
+state Improcedente
+state Encerrado : estado final — não é reaberto;\nnova ocorrência gera novo alerta
+
+[*] --> Aberto : emitir alerta\n/ ALERTA_COMPLIANCE
+Aberto --> Aberto : nova evidência do mesmo fato\n/ agrega evento (não duplica)
+Aberto --> EmAnalise : auditor assume\n[perfil Auditor]
+Aberto --> Escalado : [severidade CRITICA]\nsem análise em 60 min
+Escalado --> EmAnalise : Administrador designa auditor
+EmAnalise --> Aberto : auditor devolve à fila
+EmAnalise --> Procedente : parecer confirma violação\n[parecer preenchido]
+EmAnalise --> Improcedente : parecer descarta\n[parecer + justificativa]
+Procedente --> Encerrado : medida registrada\n/ ALERTA_ENCERRADO
+Improcedente --> Encerrado : / ALERTA_ENCERRADO
+Encerrado --> [*]
+@enduml

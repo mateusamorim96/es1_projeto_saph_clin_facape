@@ -1,0 +1,28 @@
+@startuml ds-g06-08-manter-perfil-acesso
+' DS-G06-08 — Manter perfil de acesso · UC-G06-11
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-08 — Manter Perfil de Acesso
+
+actor Administrador as Admin
+boundary "Tela de\nPerfis" as Tela
+control "Controle de\nAcesso" as Acesso
+entity "PerfilAcesso" as Perfil
+database "Trilha de\nAuditoria" as Trilha
+
+Admin -> Tela : alterar perfil P-09 (permissões, vigência)
+Tela -> Acesso : autorizar(admin, MANTER_PERFIL)
+Acesso --> Tela : autorizado (UC-G06-07 <<include>>)
+Tela -> Acesso : validarAlteracao(P-09, novas permissões)
+alt P-09 é o perfil do próprio Administrador (FE-01)
+  Acesso -> Trilha : anexar(PERFIL_ALTERADO, resultado = NEGADO)
+  Acesso --> Tela : NEGADO — autoalteração proibida
+else combinação CONSULTAR_TRILHA + MANTER_PERFIL (FE-02)
+  Acesso --> Tela : NEGADO — viola segregação (ADR-G06-06)
+else alteração válida
+  Acesso -> Perfil : encerrar vigência da versão atual
+  Acesso -> Perfil : criar nova versão (vigencia_inicio = hoje)
+  Acesso -> Trilha : anexar(PERFIL_ALTERADO, antes/depois)
+  Acesso --> Tela : perfil atualizado
+end
+@enduml

@@ -1,0 +1,62 @@
+@startuml atividade-validacao-evento
+' Diagrama de atividades — validação e roteamento de evento sensível (UC-G06-01/06/08)
+title Atividades — Validação de evento sensível
+
+|Módulo de origem|
+start
+:Publicar evento_sensivel (C5 v1.1);
+|G06 · Receptor|
+:Registrar recebido_em;
+|G06 · Validador|
+if (codigo_evento existe no catálogo?) then (não)
+  :Rejeitar CODIGO_DESCONHECIDO;
+  stop
+else (sim)
+endif
+if (campos obrigatórios presentes?) then (não)
+  :Rejeitar CAMPO_OBRIGATORIO_AUSENTE;
+  stop
+else (sim)
+endif
+if (resultado NEGADO/ERRO ou\ncódigo exige justificativa?) then (sim)
+  if (justificativa preenchida?) then (não)
+    :Rejeitar JUSTIFICATIVA_AUSENTE;
+    stop
+  else (sim)
+  endif
+else (não)
+endif
+if (contém campo de conteúdo clínico?\n(lista de proibidos · ADR-G06-02)) then (sim)
+  :Rejeitar CONTEUDO_NAO_PERMITIDO;
+  stop
+else (não)
+endif
+if (evento_id já registrado?) then (sim)
+  if (conteúdo idêntico?) then (sim)
+    :Responder SUCESSO
+    sem novo registro;
+    stop
+  else (não)
+    :Responder NEGADO;
+    |G06 · Gestor de Alertas|
+    :Emitir CONFLITO_DE_IDEMPOTENCIA;
+    stop
+  endif
+else (não)
+endif
+|G06 · Trilha|
+:Calcular sequencia, hash_anterior
+e hash_evento;
+:Anexar evento (somente inclusão);
+fork
+  :Confirmar SUCESSO à origem;
+fork again
+  :Disponibilizar ao Motor de Indicadores;
+fork again
+  if (código = PRONTUARIO_ACESSADO?) then (sim)
+    :Enfileirar para auditoria de acesso;
+  else (não)
+  endif
+end fork
+stop
+@enduml

@@ -1,0 +1,46 @@
+@startuml ds-g06-01-registrar-evento-sensivel
+' DS-G06-01 — Registrar evento sensível (fluxo principal) · UC-G06-01 + UC-G06-06
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-01 — Registrar Evento Sensível (fluxo principal)
+
+participant "Módulo de origem\n(G1–G5)" as Origem
+boundary "Receptor de\nEventos" as Receptor
+control "Validador\nde Evento" as Validador
+database "Trilha de\nAuditoria" as Trilha
+entity "CodigoEvento\n(catálogo)" as Catalogo
+control "Motor de\nIndicadores" as Motor
+
+Origem -> Receptor : evento_sensivel (C5 v1.1)\nex.: VIATURA_DESPACHADA
+activate Receptor
+Receptor -> Receptor : registrar recebido_em
+Receptor -> Validador : validar(evento)
+activate Validador
+group UC-G06-06 Validar Integridade do Evento <<include>>
+  Validador -> Catalogo : consultar(codigo_evento)
+  Catalogo --> Validador : regras (exige_justificativa,\nexige_chamado, modulo_dono)
+  Validador -> Validador : conferir campos obrigatórios\ne justificativa condicional (RF-G06-03)
+  Validador -> Validador : conferir ausência de campo clínico\n(RF-G06-05, ADR-G06-02)
+  Validador -> Trilha : existe(evento_id)?
+  Trilha --> Validador : não existe (RF-G06-04)
+end
+Validador --> Receptor : evento válido
+deactivate Validador
+
+Receptor -> Trilha : anexar(evento)
+activate Trilha
+Trilha -> Trilha : sequencia = última + 1\nhash_anterior = hash do último\nhash_evento = resumo(conteúdo + hash_anterior)
+note right of Trilha
+  Operação somente de inclusão.
+  Não existe "alterar" nem "excluir"
+  (RF-G06-02, ADR-G06-01).
+end note
+Trilha --> Receptor : registrado (evento_id, sequencia)
+deactivate Trilha
+
+Receptor --> Origem : confirmação (evento_id, SUCESSO)
+deactivate Receptor
+
+Receptor ->> Motor : notificar novo evento (assíncrono)
+note over Motor : consumido na próxima janela\nde cálculo de no máximo 15 min (RNF-G06-04)
+@enduml

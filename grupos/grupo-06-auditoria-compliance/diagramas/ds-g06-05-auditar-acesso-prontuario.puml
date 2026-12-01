@@ -1,0 +1,37 @@
+@startuml ds-g06-05-auditar-acesso-prontuario
+' DS-G06-05 — Auditar acesso a prontuário · UC-G06-05 + UC-G06-08
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-05 — Auditar Acesso a Prontuário (LGPD · RN-11)
+
+participant "G3 Telemedicina" as G3
+boundary "Receptor de\nEventos" as Receptor
+database "Trilha de\nAuditoria" as Trilha
+actor Auditor
+boundary "Painel de\nAuditoria" as Painel
+control "Auditoria de\nAcesso" as Auditoria
+control "Gestor de\nAlertas" as Alertas
+
+== Registro (contínuo) ==
+G3 -> Receptor : PRONTUARIO_ACESSADO\n(ator_id, papel, prontuario_id, chamado_id)
+Receptor -> Trilha : anexar (via UC-G06-01)
+
+== Auditoria (sob demanda ou diária) ==
+Auditor -> Painel : auditar acessos (período)
+Painel -> Auditoria : auditar(período)
+note right : Verificar Perfil de Acesso\n(UC-G06-07 <<include>>) omitido por brevidade
+
+loop para cada PRONTUARIO_ACESSADO do período
+  Auditoria -> Trilha : buscar vínculo do ator com o chamado\n(ator é autor de outro evento operacional\ndo mesmo chamado_id, ou EquipeReceptora\ncom LEITO_RESERVADO para o chamado)
+  Trilha --> Auditoria : eventos de vínculo
+  alt ator vinculado ao atendimento e dentro da janela
+    Auditoria -> Auditoria : marcar acesso como justificado
+  else sem vínculo ou mais de 24 h após o encerramento
+    Auditoria -> Alertas : emitir(ACESSO_SEM_VINCULO, ALTA)
+    note right of Alertas : UC-G06-08 <<extend>>
+    Alertas -> Trilha : anexar(ALERTA_COMPLIANCE)
+  end
+end
+Auditoria --> Painel : resumo: total, justificados, alertas
+Painel --> Auditor : relatório de acessos
+@enduml
