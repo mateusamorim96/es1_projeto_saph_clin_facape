@@ -81,7 +81,7 @@
 ## Relacionamentos
 
 - `<<include>>` `UC-G02-05` (Verificar Disponibilidade de Equipe) — obrigatório porque nenhuma viatura pode ser despachada sem a validação prévia de que sua equipe mínima está ativa e apta para intervenção (RN-03).
-- `<<extend>>` `UC-G02-02` (Acionar Suporte Avançado) — opcional porque ocorre somente quando há necessidade de apoio adicional de uma `USA` durante ou após o despacho inicial devido a agravamento clínico em campo.
+- `UC-G02-02` (Acionar Suporte Avançado) estende opcionalmente este caso de uso quando há necessidade de apoio adicional de uma `USA` durante ou após o despacho inicial devido a agravamento clínico em campo.
 
 ## Dados manipulados
 

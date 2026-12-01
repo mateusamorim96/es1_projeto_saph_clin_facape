@@ -1,6 +1,6 @@
 # Dicionário de Dados — G02 · Despacho e Frota de Viaturas (E4)
 
-Complementa o diagrama `diagrama-classes-despacho.puml` / `.png`. Cada classe e atributo do diagrama está descrita aqui, junto com as enumerações usadas como tipo.
+Complementa o diagrama `diagramas/diagrama-classes-despacho.puml` / `.png`. Cada classe e atributo do diagrama está descrita aqui, junto com as enumerações usadas como tipo.
 
 **Fontes das regras:** README do grupo 02 (RF-G02-01..08, RNF-G02-01..04), casos de uso UC-G02-01..03, `docs/contexto-do-sistema.md` (RN-03, RN-04), `docs/arquitetura-modular.md` (contratos C1, C2, C5) e `docs/temas-grupos.md` (entidades centrais do G2).
 

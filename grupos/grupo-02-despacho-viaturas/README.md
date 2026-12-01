@@ -60,15 +60,15 @@ O módulo de **Despacho Operacional** elimina o atraso e a falha de comunicaçã
 - [x] **E1** · Visão e Escopo do Módulo (`README.md`)
 - [x] **E2** · Catálogo de Requisitos — 8 RF e 5 RNF (`README.md`)
 - [x] **E3** · Diagrama de Casos de Uso e Especificações Textuais (`casos-de-uso/`, `diagramas/`)
-- [x] **E4** · Diagrama de Classes de Domínio e Dicionário de Dados (`diagramas/`)
+- [x] **E4** · Diagrama de Classes de Domínio e Dicionário de Dados (`diagramas/`, [`dicionario-dados-despacho.md`](dicionario-dados-despacho.md))
 - [x] **E5** · Diagramas de Sequência, Máquina de Estados e Atividades (`diagramas/`)
-- [ ] **E6** · ADRs, Matriz de Rastreabilidade e Casos de Teste (`adr/`, `matriz-rastreabilidade.md`, `testes/`)
-- [ ] **E7** · Protótipos de Baixa Fidelidade e Relatório Técnico (`prototipos/`, `README.md`)
+- [x] **E6** · ADRs, Matriz de Rastreabilidade e Casos de Teste (`adr/`, `matriz-rastreabilidade.md`, `testes/`)
+- [x] **E7** · Protótipos de Baixa Fidelidade e Relatório Técnico (`prototipos/`, `README.md`)
 
----
+## 5. Relatório Técnico Curto (E7)
 
-## 5. Relatório Técnico Curto (E7 — Em Construção)
-- **Decisões Arquiteturais:** Adoção de comunicação assíncrona orientada a eventos nos contratos C1, C2 e C5 para evitar que indisponibilidades nos módulos de Telemedicina (G3) ou Auditoria (G6) atrasem o envio de ambulâncias.
-- **Dificuldades Encontradas:** Delimitação exata da fronteira entre a triagem clínica (G1) e a escolha operacional da viatura (G2), resolvida mantendo a classificação de risco exclusivamente no G1 e o vínculo de frota no G2.
-- **Limitações Conhecidas:** O cálculo de `eta_local` considera inicialmente a distância viária estimada no momento do aceite, sem integração dinâmica com APIs externas de tráfego em tempo real.
-- **O que faria diferente com mais tempo:** Modelaria algoritmos de realocação dinâmica de frota (cobertura de áreas descobertas) quando múltiplas viaturas de uma mesma base estiverem em atendimento simultâneo.
+- **Decisões arquiteturais:** O G2 recebe C1 e publica C2/C5 por eventos, sem chamada síncrona que condicione a confirmação local à disponibilidade de G3 ou G6. A confirmação valida novamente a disponibilidade da viatura e da equipe para impedir dupla alocação. As decisões estão detalhadas em `adr/adr-g02-01-integracao-por-eventos.md`, `adr/adr-g02-02-alocacao-exclusiva.md` e `adr/adr-g02-03-recomendacao-com-decisao-humana.md`.
+- **Protótipos:** Foram elaborados dois wireframes de baixa fidelidade com fonte editável Draw.io e exportação SVG: painel da Central de Regulação e terminal móvel da Equipe de Intervenção. A estrutura prioriza fila, prioridade, compatibilidade e proximidade da frota, confirmação/ETA, estado operacional e acionamento de apoio.
+- **Dificuldades encontradas:** Delimitar a responsabilidade clínica e operacional: a prioridade é recebida do G1 e não recalculada pelo G2; a seleção final é do Médico Regulador, com justificativa quando divergir da recomendação.
+- **Limitações conhecidas:** O ETA é uma estimativa operacional sem integração dinâmica de tráfego. O projeto especifica contratos e critérios, mas não implementa filas, persistência ou serviços para medir os RNFs em execução.
+- **O que faria diferente com mais tempo:** Modelaria e avaliaria realocação de frota e cobertura de áreas, mantendo a decisão clínica e os contratos de integração em seus módulos proprietários.

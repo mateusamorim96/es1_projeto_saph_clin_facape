@@ -3,7 +3,7 @@ skinparam classAttributeIconSize 0
 skinparam shadowing false
 
 ' Módulo G02 · Despacho e Frota de Viaturas — Diagrama de Classes de Domínio (E4)
-' Descrição detalhada de cada classe e enumeração: dicionario-dados-despacho.md
+' Descrição detalhada de cada classe e enumeração: ../dicionario-dados-despacho.md
 
 abstract class Viatura {
   - viatura_id : Identificador

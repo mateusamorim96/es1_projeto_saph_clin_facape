@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframe do terminal da Equipe de Intervencao do G02</title>
+  <desc id="desc">Tela de despacho ativo, aceite e ETA, atualizacao de estado, solicitacao de apoio avancado e encerramento.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #222; }
+    .box { fill: #fff; stroke: #555; stroke-width: 1.5; }
+    .head { fill: #eee; stroke: #444; stroke-width: 1.5; }
+    .label { font-size: 15px; }
+    .bold { font-weight: bold; }
+  </style>
+  <rect width="1024" height="768" fill="#fafafa"/>
+  <rect class="head" x="20" y="20" width="984" height="58"/><text x="40" y="56" font-size="21" class="bold">SAPH-Clin | Terminal da Equipe de Intervencao</text>
+  <rect class="head" x="20" y="100" width="470" height="48"/><text x="32" y="130" class="label bold">DESPACHO ATIVO</text>
+  <rect class="box" x="20" y="148" width="470" height="160"/>
+  <text x="38" y="182" class="label">Chamado: CH-204 | Prioridade: VERMELHO</text><text x="38" y="212" class="label">Viatura: USA-14 | Equipe: EQ-14</text>
+  <text x="38" y="242" class="label">Local: Av. Central, 1200</text><text x="38" y="278" class="label">Estado: Deslocando para Sinistro</text>
+  <rect class="head" x="510" y="100" width="494" height="48"/><text x="522" y="130" class="label bold">ACEITE E PREVISAO DE CHEGADA</text>
+  <rect class="box" x="510" y="148" width="494" height="160"/>
+  <text x="528" y="182" class="label">Aceite da equipe: Confirmado</text><text x="528" y="212" class="label">ETA local: 6 min</text>
+  <text x="528" y="242" class="label">Inicio do deslocamento: 14:05</text><text x="528" y="278" class="label">Atualizar ETA ao mudar a previsao</text>
+  <rect class="head" x="20" y="338" width="470" height="48"/><text x="32" y="368" class="label bold">ATUALIZAR ESTADO OPERACIONAL</text>
+  <rect class="box" x="20" y="386" width="470" height="135"/>
+  <text x="38" y="420" class="label">Estado atual: Deslocando para Sinistro</text><text x="38" y="450" class="label">Proxima transicao: Chegada ao local | Historico consultavel</text>
+  <rect x="46" y="465" width="280" height="42" rx="4" fill="#eee" stroke="#333"/><text x="62" y="492" class="label bold">Registrar chegada ao local</text>
+  <rect class="head" x="510" y="338" width="494" height="48"/><text x="522" y="368" class="label bold">NECESSIDADE DE APOIO</text>
+  <rect class="box" x="510" y="386" width="494" height="135"/>
+  <text x="528" y="420" class="label">Solicitar USA para o chamado CH-204</text><text x="528" y="450" class="label">Descreva o agravamento; o pedido segue ao regulador.</text>
+  <rect x="540" y="465" width="300" height="42" rx="4" fill="#eee" stroke="#333"/><text x="556" y="492" class="label bold">Solicitar suporte avancado</text>
+  <rect class="head" x="20" y="552" width="984" height="48"/><text x="32" y="582" class="label bold">ENCERRAMENTO E RETORNO DA VIATURA</text>
+  <rect class="box" x="20" y="600" width="984" height="70"/>
+  <text x="38" y="628" class="label">Informar desfecho e destino quando aplicavel. Encerrar atendimento encaminha a viatura</text><text x="38" y="652" class="label">para Em Descontaminacao/Reposicao; ela so volta a Disponivel apos liberacao.</text>
+  <rect x="700" y="682" width="260" height="44" rx="4" fill="#ddd" stroke="#222"/><text x="722" y="710" class="label bold">Encerrar atendimento</text>
+  <text x="20" y="746" font-size="13" fill="#555">Rascunho de baixa fidelidade — dados ficticios | Acoes seguem o ciclo de estados e os contratos C2/C5</text>
+</svg>

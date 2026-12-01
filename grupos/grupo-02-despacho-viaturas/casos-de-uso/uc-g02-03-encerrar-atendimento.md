@@ -55,7 +55,7 @@
 | Regra | Descrição |
 | --- | --- |
 | Ciclo de Vida da Viatura | Após encerrar um atendimento, a viatura não retorna diretamente ao estado `Disponível`; ela deve passar por `Em Descontaminação/Reposição` para evitar alocação antes da higienização. |
-| Auditoria G6 | Todo encerramento de ocorrência deve publicar o evento `ATENDIMENTO_ENCERRADO` para rastreabilidade. |
+| Auditoria G6 | Cada encerramento de ocorrência deve publicar o evento `ATENDIMENTO_ENCERRADO` para rastreabilidade. |
 
 ## Relacionamentos
 
