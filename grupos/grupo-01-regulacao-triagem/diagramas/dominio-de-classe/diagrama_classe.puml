@@ -1,0 +1,167 @@
+@startuml
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #F4F8FF
+skinparam classBorderColor #5279A7
+skinparam classFontColor #1F2937
+skinparam ArrowColor #64748B
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+skinparam titleFontColor #1F2937
+skinparam defaultFontColor #1F2937
+class Chamado {
+  -UUID idChamado
+  -DateTime dataHoraAbertura
+  -String localizacao
+  -String referenciaLocal
+  -String relatoInicial
+  -StatusChamado status
+  -String motivoCancelamento
+  --
+  +abrir() : void
+  +validarDadosObrigatorios() : Boolean
+  +adicionarQueixa(queixa) : void
+  +adicionarTriagem(triagem) : void
+  +getUltimaTriagem() : Triagem
+  +getListaTriagens() : List
+  +setStatus(status) : void
+  +cancelar(motivo, idUsuario) : void
+  +vincularDuplicado(chamadoPrincipal) : void
+  +encerrarPorDuplicidade() : void
+  +encerrar() : void
+  +estaAtivo() : Boolean
+  +podeSerClassificado() : Boolean
+}
+
+class Solicitante {
+  -UUID idSolicitante
+  -String nome
+  -String telefone
+  -String identificacao
+  -String tipoSolicitante
+  --
+  +alterarContato() : void
+  +validarDados() : Boolean
+  +obterDadosContato() : String
+}
+
+class QueixaPrincipal {
+  -UUID idQueixa
+  -String descricao
+  -DateTime dataHoraRelato
+  -String inicioSintomas
+  -String evolucao
+  -String sintomasAssociados
+  -String observacoes
+  --
+  +registrarRelato() : void
+  +complementarRelato() : void
+  +validarDescricao() : Boolean
+  +obterRelatoCompleto() : String
+}
+
+class Triagem {
+  -UUID idTriagem
+  -DateTime dataHora
+  -String justificativa
+  -String observacao
+  -TipoTriagem tipo
+  -Boolean concluida
+  -UUID idMedico
+  --
+  +iniciar() : void
+  +atribuirClassificacao(classificacao) : void
+  +registrarJustificativa() : void
+  +validarDados() : Boolean
+  +concluir() : void
+  +validarReclassificacao() : Boolean
+  +obterResultado() : ClassificacaoRisco
+  +obterResponsavel() : MedicoRegulador
+}
+
+abstract class Usuario {
+  -UUID idUsuario
+  -String nome
+  -String login
+  -String senhaHash
+  -Boolean ativo
+  --
+  +ativar() : void
+  +desativar() : void
+  +alterarCredenciais() : void
+  +validarAcesso() : Boolean
+}
+
+class ClassificacaoRisco {
+  -UUID idClassificacao
+  -String corManchester
+  -Integer prioridade
+  -String descricao
+  -Boolean ativa
+  --
+  +definirClassificacao() : void
+  +obterPrioridade() : Integer
+  +obterDescricao() : String
+  +validarClassificacao() : Boolean
+  +estaAtiva() : Boolean
+}
+
+class HistoricoTriagem {
+  -UUID idHistorico
+  -DateTime dataHoraRegistro
+  -String classificacaoAnterior
+  -String classificacaoNova
+  -String justificativa
+  -UUID idMedicoResponsavel
+  --
+  +registrarEvento() : void
+  +consultarHistorico() : List
+  +obterLinhaDoTempo() : List
+  +preservarRegistro() : void
+}
+
+class MedicoRegulador {
+  -String CRM
+  -String especialidade
+  --
+  +avaliarInformacoesClinicas() : void
+  +realizarClassificacao() : Triagem
+  +reclassificarChamado() : Triagem
+  +validarJustificativa() : Boolean
+}
+
+class Atendente {
+  --
+  +registrarOcorrencia() : Chamado
+  +complementarDadosChamado() : void
+  +consultarChamado() : Chamado
+}
+
+' Relacionamentos de domínio
+Chamado "1" *-- "1" Solicitante : solicitante
+Chamado "1" *-- "1..*" QueixaPrincipal : relatos
+Chamado "1" *-- "0..*" Triagem : historico
+
+Triagem "0..*" --> "1" ClassificacaoRisco : resultado
+Triagem "1" --> "1" MedicoRegulador : responsavel
+Triagem "1" *-- "0..*" HistoricoTriagem : auditoria
+
+MedicoRegulador --|> Usuario
+Atendente --|> Usuario
+
+' Organização visual semelhante ao diagrama original
+Chamado -[hidden]down-> Solicitante
+Solicitante -[hidden]right-> QueixaPrincipal
+QueixaPrincipal -[hidden]right-> Triagem
+
+Triagem -[hidden]down-> HistoricoTriagem
+HistoricoTriagem -[hidden]left-> ClassificacaoRisco
+ClassificacaoRisco -[hidden]left-> MedicoRegulador
+
+MedicoRegulador -[hidden]right-> Atendente
+Atendente -[hidden]up-> Usuario
+
+@enduml

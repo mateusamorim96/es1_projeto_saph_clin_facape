@@ -1,0 +1,26 @@
+@startuml
+title DS-G01-04 — Cancelar Chamado
+
+actor "TASI / Médico Regulador" as Ator
+participant TelaGerenciamentoChamado
+participant ControladorChamado
+participant Chamado
+
+Ator -> TelaGerenciamentoChamado : selecionarChamado()
+TelaGerenciamentoChamado -> ControladorChamado : buscarChamado(idChamado)
+ControladorChamado -> Chamado : obterDadosEStatus()
+ControladorChamado --> TelaGerenciamentoChamado : dados e status
+TelaGerenciamentoChamado --> Ator : exibe chamado
+
+Ator -> TelaGerenciamentoChamado : informa motivo e confirma
+TelaGerenciamentoChamado -> ControladorChamado : cancelarChamado(idChamado, motivo)
+
+alt status não permitido ou motivo ausente (FE-02 / FE-01)
+  ControladorChamado --> TelaGerenciamentoChamado : erro
+  TelaGerenciamentoChamado --> Ator : exibe erro (chamado inalterado)
+else cancelamento válido
+  ControladorChamado -> Chamado : cancelar(motivo, profissionalResponsavel)
+  ControladorChamado --> TelaGerenciamentoChamado : cancelamento confirmado
+  TelaGerenciamentoChamado --> Ator : exibe confirmação
+end
+@enduml

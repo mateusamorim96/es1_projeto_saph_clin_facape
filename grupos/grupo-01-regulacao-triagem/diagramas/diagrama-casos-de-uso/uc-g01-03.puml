@@ -1,0 +1,30 @@
+@startuml
+title DS-G01-03 — Reclassificar Chamado
+
+actor "Médico Regulador" as MR
+participant TelaTriagem
+participant ControladorTriagem
+participant Chamado
+participant Triagem
+participant ClassificacaoRisco
+
+MR -> TelaTriagem : selecionarChamado()
+TelaTriagem -> ControladorTriagem : buscarChamado(idChamado)
+ControladorTriagem -> Chamado : obterDados()
+ControladorTriagem -> Triagem : obterUltimaTriagem(idChamado)
+ControladorTriagem --> TelaTriagem : dados e classificação atual
+TelaTriagem --> MR : exibe chamado e classificação atual
+
+MR -> TelaTriagem : informa nova classificação e justificativa
+TelaTriagem -> ControladorTriagem : reclassificar(idChamado, nivel, justificativa)
+
+alt justificativa ausente ou dados inválidos (FE-01 / FE-02)
+  ControladorTriagem --> TelaTriagem : erro
+  TelaTriagem --> MR : exibe erro (classificação anterior mantida)
+else dados válidos
+  ControladorTriagem -> ClassificacaoRisco : obterPorNivel(nivel)
+  ControladorTriagem -> Triagem : criarTriagem(justificativa, medicoRegulador, dataHora, classificacao)
+  ControladorTriagem --> TelaTriagem : reclassificação confirmada
+  TelaTriagem --> MR : exibe confirmação
+end
+@enduml

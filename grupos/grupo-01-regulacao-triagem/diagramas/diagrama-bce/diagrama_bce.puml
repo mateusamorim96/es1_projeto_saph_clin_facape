@@ -1,0 +1,347 @@
+
+@startuml
+title Diagrama BCE - G1 Regulação / Triagem
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' ==========================================
+' CONFIGURACAO GLOBAL
+' TEXTO PRETO
+' ==========================================
+
+skinparam classFontColor #000000
+skinparam classAttributeFontColor #000000
+skinparam classMethodFontColor #000000
+skinparam classBorderColor #AAB8C8
+skinparam classBackgroundColor #FFFFFF
+
+skinparam ArrowColor #7B8798
+skinparam ArrowThickness 1
+
+' ==========================================
+' CORES POR ESTEREOTIPO
+' IMPORTANTE: NAO INSERIR ESPACOS ANTES << >>
+' ==========================================
+
+skinparam classBackgroundColor<<boundary>> #E8F1FC
+skinparam classBorderColor<<boundary>> #8FB4DA
+
+skinparam classBackgroundColor<<control>> #E8F5EC
+skinparam classBorderColor<<control>> #9BC5A8
+
+skinparam classBackgroundColor<<entity>> #FFFFFF
+skinparam classBorderColor<<entity>> #E2B88F
+
+skinparam classFontColor<<boundary>> #000000
+skinparam classFontColor<<control>> #000000
+skinparam classFontColor<<entity>> #000000
+
+skinparam classAttributeFontColor<<boundary>> #000000
+skinparam classAttributeFontColor<<control>> #000000
+skinparam classAttributeFontColor<<entity>> #000000
+
+skinparam classMethodFontColor<<boundary>> #000000
+skinparam classMethodFontColor<<control>> #000000
+skinparam classMethodFontColor<<entity>> #000000
+
+' ==========================================
+' BOUNDARY - AZUL PASTEL
+' ==========================================
+
+package "Camada de Fronteira (Boundary)" #E8F1FC {
+
+    class TelaAcolhimento <<boundary>> {
+        +String idSessaoOperador
+        --
+        +registrarChamado(dadosSolicitante, localizacao, queixa)
+        +verificarDuplicidade(localizacao)
+        +vincularAoPrincipal(idChamadoPrincipal)
+    }
+
+    class TelaTriagem <<boundary>> {
+        +String idMedicoLogado
+        --
+        +classificarRisco(idChamado, corManchester)
+        +reclassificarRisco(idChamado, novaCor, justificativa)
+        +exibirAlertaErro(mensagem)
+    }
+
+    class TelaConsultaHistorico <<boundary>> {
+        +String idChamadoEmConsulta
+        --
+        +solicitarHistorico(idChamado)
+        +renderizarLinhaDoTempo(listaTriagens)
+    }
+
+    class PainelAlertasRegulador <<boundary>> {
+        +List listaAlertasAtivos
+        --
+        +notificarAlertaTriagemExcedida(idChamado, tempoDecorrido)
+    }
+
+    class BarramentoEventosG6 <<boundary>> {
+        +String topicoMensageria
+        --
+        +publicarEvento(nomeEvento, payload)
+    }
+}
+
+' ==========================================
+' CONTROL - VERDE PASTEL
+' ==========================================
+
+package "Camada de Controle (Control)" #E8F5EC {
+
+    class ControladorChamado <<control>> {
+        +repositorioChamados
+        --
+        +criarChamado(dados) Chamado
+        +buscarChamadosAtivosEm(localizacao) List~Chamado~
+        +encerrarPorDuplicidade(idNovo, idPrincipal)
+        +solicitarCancelamento(idChamado, motivo, idUsuario)
+    }
+
+    class ControladorTriagem <<control>> {
+        +publicadorEventos
+        --
+        +atribuirClassificacao(idChamado, cor, idMedico)
+        +processarReclassificacao(idChamado, novaCor, justificativa, idMedico)
+        +validarJustificativa(justificativa) Boolean
+    }
+
+    class ServicoMonitoramentoTempo <<control>> {
+        +int intervaloChecagemSec
+        +int limiteTempoMin = 4
+        --
+        +verificarChamadosEmTriagem()
+        +validarTempoExcedido(dataHoraAbertura) Boolean
+    }
+}
+
+' ==========================================
+' ENTITY - PACOTE PESSEGO
+' CLASSES COM INTERIOR BRANCO
+' ==========================================
+
+package "Camada de Entidade (Entity)" #FFF1E5 {
+
+    class Chamado <<entity>> {
+        -UUID idChamado
+        -DateTime dataHoraAbertura
+        -String localizacao
+        -String referenciaLocal
+        -String relatorLocal
+        -StatusChamado status
+        -String motivoCancelamento
+        --
+        +abrir() void
+        +validarDadosObrigatorios() Boolean
+        +adicionarQueixa(queixa) void
+        +adicionarTriagem(triagem) void
+        +getUltimaTriagem() Triagem
+        +getListaTriagens() List
+        +setStatus(status) void
+        +cancelar(motivo, idUsuario) void
+        +vincularDuplicado(chamadoPrincipal) void
+        +encerrarPorDuplicidade() void
+        +encerrar() void
+        +estaAtivo() Boolean
+        +podeSerClassificado() Boolean
+    }
+
+    class Solicitante <<entity>> {
+        -UUID idSolicitante
+        -String nome
+        -String telefone
+        -String identificacao
+        -String tipoSolicitante
+        --
+        +apresentarContato() void
+        +validarDados() Boolean
+        +obterDadosContato() String
+    }
+
+    class QueixaPrincipal <<entity>> {
+        -UUID idQueixa
+        -String descricao
+        -DateTime dataHoraRelato
+        -String inicioSintomas
+        -String evolucao
+        -String sintomasAssociados
+        -String observacoes
+        --
+        +registrarRelato() void
+        +complementarRelato() void
+        +validarDescricao() Boolean
+        +obterRelatoCompleto() String
+    }
+
+    class Triagem <<entity>> {
+        -UUID idTriagem
+        -DateTime dataHora
+        -String justificativa
+        -String observacao
+        -TipoTriagem tipo
+        -Boolean concluida
+        -UUID idMedico
+        --
+        +iniciar() void
+        +atribuirClassificacao(classificacao) void
+        +registrarJustificativa() void
+        +validarDados() Boolean
+        +concluir() void
+        +validarReclassificacao() Boolean
+        +obterResultado() ClassificacaoRisco
+        +obterResponsavel() MedicoRegulador
+    }
+
+    class ClassificacaoRisco <<entity>> {
+        -UUID idClassificacao
+        -String corManchester
+        -Integer prioridade
+        -String descricao
+        -Boolean ativa
+        --
+        +definirClassificacao() void
+        +obterPrioridade() Integer
+        +obterDescricao() String
+        +validarClassificacao() Boolean
+        +estaAtiva() Boolean
+    }
+
+    class HistoricoTriagem <<entity>> {
+        -UUID idHistorico
+        -DateTime horaRegistro
+        -String classificacaoAnterior
+        -String classificacaoNova
+        -String justificativa
+        -UUID idMedicoResponsavel
+        --
+        +registrarEvento() void
+        +consultarHistorico() List
+        +obterLinhaDoTempo() List
+        +preservarRegistro() void
+    }
+
+    class MedicoRegulador <<entity>> {
+        -String CRM
+        -String especialidade
+        --
+        +avaliarInformacoesClinicas() void
+        +realizarClassificacao() Triagem
+        +reclassificarChamado() Triagem
+        +validarJustificativa() Boolean
+    }
+
+    class Usuario <<entity>> {
+        -UUID idUsuario
+        -String nome
+        -String login
+        -String senhaHash
+        -Boolean ativo
+        --
+        +ativar() void
+        +desativar() void
+        +alterarCredenciais() void
+        +validarAcesso() Boolean
+    }
+
+    class Atendente <<entity>> {
+        --
+        +registrarOcorrencia() Chamado
+        +complementarDadosChamado() void
+        +consultarChamado() Chamado
+    }
+}
+
+' ==========================================
+' RELACIONAMENTOS BOUNDARY -> CONTROL
+' ==========================================
+
+TelaAcolhimento ..> ControladorChamado : invoca
+TelaTriagem ..> ControladorTriagem : invoca
+TelaConsultaHistorico ..> ControladorChamado : consulta
+
+ServicoMonitoramentoTempo ..> PainelAlertasRegulador : notifica
+ControladorTriagem ..> BarramentoEventosG6 : publica evento
+
+' ==========================================
+' RELACIONAMENTOS CONTROL -> ENTITY
+' ==========================================
+
+ControladorChamado --> Chamado : gerencia
+ControladorChamado --> Solicitante : gerencia
+
+ControladorTriagem --> Triagem : instancia
+ControladorTriagem --> Chamado : atualiza estado
+
+' ==========================================
+' ASSOCIACOES E MULTIPLICIDADES
+' ==========================================
+
+Chamado "1" *-- "1" Solicitante : possui
+Chamado "1" o-- "1..*" QueixaPrincipal : relata
+Chamado "1" o-- "1..*" Triagem : contem
+
+Triagem "*" --> "1" ClassificacaoRisco : possui
+Triagem "1" o-- "*" HistoricoTriagem : registra
+
+Chamado "1" <-- "0..*" Chamado : eDuplicadoDe
+
+Usuario <|-- MedicoRegulador
+Usuario <|-- Atendente
+
+' ==========================================
+' CONFIGURACAO VISUAL DAS CLASSES
+' TODAS COM INTERIOR BRANCO
+' ==========================================
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam classBackgroundColor #FFFFFF
+skinparam classFontColor #000000
+skinparam classAttributeFontColor #000000
+skinparam classMethodFontColor #000000
+
+skinparam classBorderColor #AAB8C8
+skinparam ArrowColor #7B8798
+skinparam ArrowThickness 1
+
+' BOUNDARY - BORDA AZUL
+skinparam classBorderColor<<boundary>> #8FB4DA
+skinparam classBackgroundColor<<boundary>> #FFFFFF
+skinparam classFontColor<<boundary>> #000000
+skinparam classAttributeFontColor<<boundary>> #000000
+skinparam classMethodFontColor<<boundary>> #000000
+
+' CONTROL - BORDA VERDE
+skinparam classBorderColor<<control>> #9BC5A8
+skinparam classBackgroundColor<<control>> #FFFFFF
+skinparam classFontColor<<control>> #000000
+skinparam classAttributeFontColor<<control>> #000000
+skinparam classMethodFontColor<<control>> #000000
+
+' ENTITY - BORDA PESSEGO
+skinparam classBorderColor<<entity>> #E2B88F
+skinparam classBackgroundColor<<entity>> #FFFFFF
+skinparam classFontColor<<entity>> #000000
+skinparam classAttributeFontColor<<entity>> #000000
+skinparam classMethodFontColor<<entity>> #000000
+
+@enduml
