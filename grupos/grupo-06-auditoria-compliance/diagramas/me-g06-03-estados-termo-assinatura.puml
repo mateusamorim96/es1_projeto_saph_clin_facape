@@ -1,0 +1,16 @@
+@startuml me-g06-03-estados-termo-assinatura
+' Máquina de estados — TermoAssinatura
+!pragma layout smetana
+title Máquina de estados — TermoAssinatura
+
+state AguardandoAssinaturas
+state Concluido : imutável; conteúdo não muda\n(hash_conteudo fixo)
+state Incompleto : permanece como evidência\nda tentativa (RN-10)
+
+[*] --> AguardandoAssinaturas : criar termo\n/ calcular hash_conteudo
+AguardandoAssinaturas --> AguardandoAssinaturas : assinatura válida [faltam signatários]\nou certificado inválido / evento ERRO
+AguardandoAssinaturas --> Concluido : assinatura válida [estaCompleto()]\n/ ASSINATURA_REGISTRADA ou RECUSA_ASSINADA
+AguardandoAssinaturas --> Incompleto : encerrar sem signatário obrigatório\n/ evento NEGADO com justificativa
+Concluido --> [*]
+Incompleto --> [*]
+@enduml

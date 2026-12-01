@@ -1,0 +1,32 @@
+@startsalt wf-g06-03-assinatura-termo-tablet
+' WF-G06-03 — Assinatura de Termo de Recusa / Conduta Excepcional (tablet da viatura) · UC-G06-03
+title WF-G06-03 — Assinatura de termo (tablet)
+{+
+  { <b>Termo de Recusa de Atendimento</b> | . | Chamado CH-2026-004512 }
+  ==
+  { Tipo do termo | ^RECUSA_ATENDIMENTO^ }
+  { Resumo da conduta / da recusa (sem dados clínicos detalhados) }
+  { "Paciente consciente e orientado recusa remoção ao hospital   " }
+  { "após orientação sobre riscos pela equipe e pelo regulador.    " }
+  ..
+  { <i>Código de verificação do conteúdo: 9F3A-77C1 (muda se o texto mudar)</i> }
+  ==
+  { <b>Assinaturas exigidas</b> }
+  {#
+    <b>Signatário</b> | <b>Nome</b> | <b>Nível</b> | <b>Situação</b>
+    PACIENTE (ou RESPONSAVEL_LEGAL) | "Nome completo        " | SIMPLES | <color:green>assinado 08:52</color>
+    TESTEMUNHA | "Nome completo        " | SIMPLES | pendente
+  }
+  ..
+  {+
+    .
+    <i>área de assinatura manuscrita na tela</i>
+    .
+  }
+  { [ Limpar ] | . | [ Confirmar assinatura da testemunha ] }
+  ==
+  { [ Encerrar sem testemunha ] | . | [ Concluir termo ] }
+  { <i>"Concluir" só habilita com todas as assinaturas exigidas (RN-10).</i> }
+  { <i>"Encerrar sem testemunha" pede justificativa e deixa o termo Incompleto.</i> }
+}
+@endsalt

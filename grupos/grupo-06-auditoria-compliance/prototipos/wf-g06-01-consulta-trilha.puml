@@ -1,0 +1,32 @@
+@startsalt wf-g06-01-consulta-trilha
+' WF-G06-01 — Painel de Consulta da Trilha de Auditoria (desktop) · UC-G06-02 / UC-G06-09
+' Wireframe de baixa fidelidade: fixa estrutura e informação, não estética.
+title WF-G06-01 — Consulta da Trilha de Auditoria (desktop)
+{+
+  {/ <b>Trilha de Auditoria</b> | Indicadores | Alertas (3) | Acessos a Prontuário | Perfis }
+  ==
+  { <b>Filtros</b> }
+  {
+    Chamado (chamado_id) | "CH-2026-004512   " | Ator (ator_id) | "                 "
+    Período: de | "01/11/2026 00:00" | até | "30/11/2026 23:59"
+    Código do evento | ^Todos os códigos^ | Resultado | ^SUCESSO / NEGADO / ERRO^
+    <b>Finalidade da consulta *</b> | ^AUDITORIA_INTERNA^ | . | [ Consultar ]
+  }
+  ..
+  { <i>Período máximo: 30 dias. A consulta fica registrada como TRILHA_CONSULTADA.</i> }
+  ==
+  { <b>Resultado: 14 eventos</b> | . | . | Encadeamento: <color:green>íntegro</color> }
+  {#
+    <b>Seq.</b> | <b>Ocorrido em</b> | <b>Código</b> | <b>Ator / papel</b> | <b>Entidade</b> | <b>Resultado</b>
+    10231 | 12/11 08:02:10 | CHAMADO_ABERTO | U-118 / TASI | Chamado CH-...4512 | SUCESSO
+    10236 | 12/11 08:04:55 | CHAMADO_CLASSIFICADO | U-041 / MedicoRegulador | Chamado CH-...4512 | SUCESSO
+    10240 | 12/11 08:06:01 | VIATURA_DESPACHADA | U-041 / MedicoRegulador | Despacho D-7781 | SUCESSO
+    10297 | 12/11 08:31:40 | CONTROLADO_DISPENSADO | U-207 / EquipeIntervencao | Lote L-55 | SUCESSO
+    10310 | 12/11 08:40:12 | LEITO_NEGADO | Sistema / G4 | Leito LV-01 | NEGADO
+    ... | ... | ... | ... | ... | ...
+  }
+  { [ < Anterior ] | Página 1 de 2 | [ Próxima > ] | . | [ Ver detalhes do evento ] | [ Exportar relatório ] }
+  ..
+  { <i>Detalhe mostra só identificadores e justificativa; conteúdo clínico não aparece (ADR-G06-02).</i> }
+}
+@endsalt

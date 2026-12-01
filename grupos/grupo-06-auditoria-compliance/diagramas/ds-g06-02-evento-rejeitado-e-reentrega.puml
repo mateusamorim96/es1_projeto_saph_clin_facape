@@ -1,0 +1,63 @@
+@startuml ds-g06-02-evento-rejeitado-e-reentrega
+' DS-G06-02 — Fluxos de exceção do registro de evento · UC-G06-01 / UC-G06-06 / UC-G06-08
+autonumber
+skinparam sequenceMessageAlign center
+title DS-G06-02 — Registro de evento: exceções e indisponibilidade
+
+participant "Módulo de origem\n(G1–G5)" as Origem
+actor "Qualquer perfil" as Perfil
+boundary "Receptor de\nEventos" as Receptor
+control "Validador\nde Evento" as Validador
+database "Trilha de\nAuditoria" as Trilha
+control "Gestor de\nAlertas" as Alertas
+
+== FE-01 · G06 indisponível: a origem não bloqueia o atendimento ==
+Origem -> Receptor : evento_sensivel (evento_id = E-100)
+Receptor -[#red]x Origem : sem resposta (timeout)
+Origem -> Origem : manter E-100 na fila de pendentes\n(atendimento segue normalmente)
+... reentrega com o MESMO evento_id ...
+Origem -> Receptor : evento_sensivel (E-100) — reenvio
+Receptor -> Validador : validar(E-100)
+Validador -> Trilha : existe(E-100)?
+Trilha --> Validador : não existe
+Validador --> Receptor : válido
+Receptor -> Trilha : anexar(E-100)
+Receptor --> Origem : SUCESSO
+
+== FA-01 · Reenvio duplicado com conteúdo idêntico (idempotência) ==
+Origem -> Receptor : evento_sensivel (E-100) — duplicado
+Receptor -> Validador : validar(E-100)
+Validador -> Trilha : existe(E-100)?
+Trilha --> Validador : existe, mesmo conteúdo
+Validador --> Receptor : DUPLICADO_IDEMPOTENTE
+Receptor --> Origem : SUCESSO (já registrado,\nnenhum novo registro)
+
+== FE-02 · Mesmo evento_id com conteúdo diferente ==
+Origem -> Receptor : evento_sensivel (E-100, resultado alterado)
+Receptor -> Validador : validar(E-100)
+Validador -> Trilha : existe(E-100)?
+Trilha --> Validador : existe, conteúdo DIVERGENTE
+Validador --> Receptor : rejeitar CONFLITO_DE_IDEMPOTENCIA
+Receptor -> Alertas : emitir(CONFLITO_DE_IDEMPOTENCIA, ALTA)
+note right of Alertas : UC-G06-08 <<extend>>
+Alertas -> Trilha : anexar(ALERTA_COMPLIANCE)
+Receptor --> Origem : NEGADO (registro original preservado)
+
+== FE-03 · Evento inválido (campo ausente ou conteúdo clínico) ==
+Origem -> Receptor : evento_sensivel (sem justificativa\ncom resultado NEGADO)
+Receptor -> Validador : validar
+Validador --> Receptor : rejeitar JUSTIFICATIVA_AUSENTE
+Receptor --> Origem : NEGADO + lista de campos
+note over Origem, Receptor
+  Evento rejeitado na validação NÃO entra na trilha
+  (não é fato consumado válido). A origem corrige e reenvia
+  com o mesmo evento_id. A rejeição fica no registro técnico
+  de recepção e é contada na qualidade de eventos.
+end note
+
+== FE-04 · Tentativa de alterar ou excluir evento já registrado ==
+Perfil -> Receptor : alterar/excluir(E-100)
+Receptor --> Perfil : NEGADO — operação inexistente (RF-G06-02)
+Receptor -> Alertas : emitir(TENTATIVA_ALTERACAO_EVENTO, CRITICA)
+Alertas -> Trilha : anexar(ALERTA_COMPLIANCE)
+@enduml
