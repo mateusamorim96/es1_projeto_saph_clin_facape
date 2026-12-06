@@ -1,0 +1,60 @@
+@startuml
+skinparam shadowing false
+title Diagrama de Atividades — Decisão de Despacho
+
+|Sistema G2|
+start
+:Recebe chamado_classificado (C1);
+if (prioridade válida?) then (não)
+  :Bloqueia o despacho e alerta o regulador;
+  :Chamado permanece em "Em Triagem";
+  stop
+else (sim)
+endif
+:Insere o chamado na fila\nordenada por prioridade;
+
+|Médico Regulador|
+:Seleciona o chamado na fila;
+
+|Sistema G2|
+:Verifica viaturas Disponíveis\ncom equipe completa;
+if (há viatura compatível?) then (não)
+  :Alerta crítico de indisponibilidade\ne devolve o chamado à fila;
+  |Médico Regulador|
+  :Registra ciência, conduta\ne justificativa;
+  |Sistema G2|
+  if (conduta = teleorientação ampliada?) then (sim)
+    |G3 Telemedicina|
+    :Assume teleorientação ampliada;
+    stop
+  else (não)
+    |Sistema G2|
+    :Chamado aguarda recurso na fila;
+    stop
+  endif
+else (sim)
+endif
+|Sistema G2|
+:Recomenda o tipo de viatura\nUSA (Vermelho/Laranja) ou USB (demais)\nordenado por distância;
+
+repeat
+  |Médico Regulador|
+  :Seleciona a viatura;
+  if (diverge da recomendação?) then (sim)
+    :Informa justificativa clínica;
+  else (não)
+  endif
+  |Sistema G2|
+  :Tenta bloquear a viatura\n(alocação exclusiva);
+backward :Notifica alocação concorrente\ne atualiza a lista;
+repeat while (viatura já alocada\npor outro regulador?) is (sim) not (não)
+
+:Cria o Despacho e muda a viatura para\nDeslocando para Sinistro;
+fork
+  :Publica despacho_ativo (C2) para o G3;
+fork again
+  :Publica VIATURA_DESPACHADA (C5) para o G6;
+end fork
+:Notifica a equipe de intervenção\ne confirma o despacho ao regulador;
+stop
+@enduml

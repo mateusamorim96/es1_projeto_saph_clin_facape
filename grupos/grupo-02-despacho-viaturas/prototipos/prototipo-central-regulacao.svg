@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframe da Central de Regulacao do G02</title>
+  <desc id="desc">Painel de fila de chamados, detalhes do chamado, viaturas ordenadas por proximidade e confirmacao do despacho.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #222; }
+    .box { fill: #fff; stroke: #555; stroke-width: 1.5; }
+    .head { fill: #eee; stroke: #444; stroke-width: 1.5; }
+    .label { font-size: 15px; }
+    .small { font-size: 13px; fill: #555; }
+    .bold { font-weight: bold; }
+  </style>
+  <rect x="0" y="0" width="1280" height="820" fill="#fafafa"/>
+  <rect class="head" x="20" y="20" width="1240" height="58"/>
+  <text x="40" y="56" font-size="21" class="bold">SAPH-Clin | Central de Regulacao — Despacho e Frota</text>
+  <rect class="head" x="20" y="98" width="280" height="52"/><text x="32" y="121" class="label bold">FILA DE CHAMADOS</text><text x="32" y="140" class="small">Prioridade / chegada</text>
+  <rect class="box" x="20" y="150" width="280" height="260"/>
+  <text x="36" y="183" class="label">● CH-204  VERMELHO</text><text x="48" y="205" class="small">Acidente — recebido 14:02</text>
+  <text x="36" y="246" class="label">● CH-207  LARANJA</text><text x="48" y="268" class="small">Dor toracica — recebido 14:04</text>
+  <text x="36" y="309" class="label">○ CH-211  AMARELO</text><text x="48" y="331" class="small">Queda — recebido 14:07</text>
+  <rect class="head" x="320" y="98" width="380" height="52"/><text x="332" y="130" class="label bold">CHAMADO SELECIONADO</text>
+  <rect class="box" x="320" y="150" width="380" height="260"/>
+  <text x="340" y="184" class="label">ID: CH-204</text><text x="340" y="214" class="label">Prioridade recebida do G1: VERMELHO</text>
+  <text x="340" y="244" class="label">Local: Av. Central, 1200</text><text x="340" y="274" class="label">Triagem recebida: 14:02</text>
+  <text x="340" y="316" class="label bold">Recomendacao: USA</text><text x="340" y="344" class="small">Motivo: prioridade critica</text>
+  <rect class="head" x="720" y="98" width="540" height="52"/><text x="732" y="121" class="label bold">VIATURAS COMPATIVEIS</text><text x="732" y="140" class="small">Ordenadas por proximidade</text>
+  <rect class="box" x="720" y="150" width="540" height="260"/>
+  <text x="740" y="184" class="label">[ ] USA-14 | Base Norte | Disponivel</text><text x="758" y="207" class="small">Equipe completa | ETA 6 min</text>
+  <text x="740" y="246" class="label">[ ] USA-08 | Base Sul | Disponivel</text><text x="758" y="269" class="small">Equipe completa | ETA 11 min</text>
+  <text x="740" y="308" class="label">[ ] USA-21 | Base Leste | Em atendimento</text><text x="758" y="331" class="small">Nao elegivel para despacho</text>
+  <rect x="740" y="347" width="300" height="46" rx="4" fill="#eee" stroke="#333"/><text x="756" y="376" class="label bold">Selecionar USA-14 (recomendada)</text>
+  <rect class="head" x="20" y="435" width="600" height="48"/><text x="32" y="466" class="label bold">EXCECAO / JUSTIFICATIVA</text>
+  <rect class="box" x="20" y="483" width="600" height="74"/><text x="36" y="512" class="label">Se a escolha divergir da recomendacao, informe</text><text x="36" y="535" class="label">a justificativa operacional ou clinica.</text>
+  <rect class="head" x="640" y="435" width="620" height="48"/><text x="652" y="466" class="label bold">CONTRATOS E AUDITORIA</text>
+  <rect class="box" x="640" y="483" width="620" height="110"/>
+  <text x="656" y="510" class="label">Entrada C1: chamado_classificado (G1)</text><text x="656" y="535" class="label">Confirmacao publica C2 despacho_ativo (G3)</text>
+  <text x="656" y="560" class="label">Evento C5 VIATURA_DESPACHADA (G6)</text><text x="656" y="581" class="small">Entrega pendente nao bloqueia confirmacao local</text>
+  <rect x="780" y="640" width="170" height="48" rx="4" fill="#fff" stroke="#333"/><text x="815" y="670" class="label">Voltar a fila</text>
+  <rect x="980" y="640" width="230" height="48" rx="4" fill="#ddd" stroke="#222"/><text x="1000" y="670" class="label bold">Confirmar despacho</text>
+  <text x="20" y="766" class="small">Rascunho de baixa fidelidade — sem dados pessoais reais | Duas interacoes apos selecao do chamado: escolher viatura e confirmar</text>
+</svg>

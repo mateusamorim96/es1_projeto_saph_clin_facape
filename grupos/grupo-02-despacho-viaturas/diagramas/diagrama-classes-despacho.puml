@@ -1,0 +1,103 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+' Módulo G02 · Despacho e Frota de Viaturas — Diagrama de Classes de Domínio (E4)
+' Descrição detalhada de cada classe e enumeração: ../dicionario-dados-despacho.md
+
+abstract class Viatura {
+  - viatura_id : Identificador
+  - placa : Texto
+  - estado : EstadoViatura
+  - localizacao_atual : Localizacao
+}
+class ViaturaUSB
+class ViaturaUSA
+
+class Base {
+  - base_id : Identificador
+  - nome : Texto
+  - localizacao : Localizacao
+}
+
+class Equipe {
+  - equipe_id : Identificador
+  - status_disponibilidade : StatusEquipe
+}
+
+class MembroEquipe {
+  - membro_id : Identificador
+  - nome : Texto
+  - papel : PapelMembro
+}
+
+class Despacho {
+  - despacho_id : Identificador
+  - tipo : TipoDespacho
+  - status : StatusDespacho
+  - timestamp_despacho : DataHora
+  - justificativa : Texto [0..1]
+  - eta_local : Duracao [0..1]
+  - desfecho : DesfechoAtendimento [0..1]
+  - unidade_destino : Texto [0..1]
+  - encerrado_em : DataHora [0..1]
+  - motivo_cancelamento : Texto [0..1]
+}
+
+class HistoricoEstadoViatura {
+  - registro_id : Identificador
+  - estado_anterior : EstadoViatura
+  - estado_novo : EstadoViatura
+  - ocorrido_em : DataHora
+}
+
+class RegistroIndisponibilidade {
+  - registro_id : Identificador
+  - tipo_suporte_requerido : TipoViatura
+  - conduta : CondutaIndisponibilidade
+  - justificativa : Texto
+  - registrado_em : DataHora
+}
+
+class "Chamado\n(módulo G1)" as Chamado #EEEEEE {
+  - chamado_id : Identificador
+  - prioridade : PrioridadeManchester
+  - queixa_principal : Texto
+  - localizacao : Localizacao
+  - triagem_em : DataHora
+}
+
+enum EstadoViatura {
+  DISPONIVEL
+  DESLOCANDO_PARA_SINISTRO
+  NO_LOCAL
+  EM_TRANSITO_PARA_HOSPITAL
+  EM_DESCONTAMINACAO_REPOSICAO
+}
+
+Viatura <|-- ViaturaUSB
+Viatura <|-- ViaturaUSA
+
+Base "1" o-- "0..*" Viatura : lota
+Viatura "0..1" -- "0..1" Equipe : tripulada por
+Equipe "1" *-- "1..*" MembroEquipe : composta por
+Viatura "1" *-- "0..*" HistoricoEstadoViatura : registra
+
+Despacho "*" --> "1" Viatura : usa
+Despacho "*" --> "1" Equipe : designa
+Despacho "0..*" ..> "1" Chamado : chamado_id
+RegistroIndisponibilidade "*" ..> "1" Chamado : chamado_id
+
+Viatura ..> EstadoViatura
+
+note right of ViaturaUSA
+  RN-03: despacho só com equipe de
+  Médico, Enfermeiro e Condutor Socorrista
+end note
+
+note bottom of Despacho
+  RN-04: no máximo 1 despacho ATIVO por viatura
+  Apoio avançado: tipo = APOIO_AVANCADO, exige ViaturaUSA
+end note
+
+@enduml
