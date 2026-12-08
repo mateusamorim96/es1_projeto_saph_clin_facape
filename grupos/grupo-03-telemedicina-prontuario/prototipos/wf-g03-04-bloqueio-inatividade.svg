@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+<rect x="0" y="0" width="1024" height="768" rx="2" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="16" y="16" width="992" height="736" rx="18" fill="#f5f7fa" stroke="#1f2933" stroke-width="2"/>
+<rect x="32" y="32" width="960" height="64" rx="8" fill="#e4e7eb" stroke="#9aa5b1" stroke-width="1"/>
+<text x="48" y="60" font-family="DejaVu Sans" font-size="22" fill="#1f2933" text-anchor="start" font-weight="bold">Bloqueio por inatividade</text>
+<text x="48" y="82" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">WF-04 · proteção da ficha em tablet exposto em campo (RNF-G03-08)</text>
+<rect x="790" y="48" width="182" height="32" rx="14" fill="#1f2933" stroke="#1f2933" stroke-width="1"/><text x="881.0" y="68.0" font-family="DejaVu Sans" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">TABLET · 1024 × 768</text>
+<rect x="48" y="112" width="928" height="556" rx="12" fill="#eef1f4" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="392" y="160" width="240" height="120" rx="12" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="512" y="214" font-family="DejaVu Sans" font-size="48" fill="#1f2933" text-anchor="middle">🔒</text>
+<text x="512" y="252" font-family="DejaVu Sans" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold">TABLET BLOQUEADO</text>
+<text x="512" y="330" font-family="DejaVu Sans" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold">Tela bloqueada por inatividade (2 min)</text>
+<text x="512" y="362" font-family="DejaVu Sans" font-size="15" fill="#52606d" text-anchor="middle">Nenhum dado do paciente é exibido nesta tela.</text>
+<text x="512" y="390" font-family="DejaVu Sans" font-size="15" fill="#52606d" text-anchor="middle">A retomada exige reautenticação.</text>
+<rect x="372" y="430" width="280" height="64" rx="8" fill="#1e8449" stroke="#1e8449" stroke-width="1"/>
+<text x="512" y="469" font-family="DejaVu Sans" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">Reautenticar</text>
+<rect x="300" y="526" width="424" height="80" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="512" y="552" font-family="DejaVu Sans" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Rascunho preservado</text>
+<text x="512" y="574" font-family="DejaVu Sans" font-size="12" fill="#52606d" text-anchor="middle">O registro em edição volta ao ponto anterior.</text>
+<text x="512" y="594" font-family="DejaVu Sans" font-size="12" fill="#52606d" text-anchor="middle">Nenhum conteúdo clínico fica visível no bloqueio.</text>
+<rect x="32" y="700" width="960" height="36" rx="6" fill="#fff8e6" stroke="#f0c36d" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="46" y="723" font-family="DejaVu Sans" font-size="13" fill="#7a4f01" text-anchor="start">Anotação de wireframe: a tela bloqueada não mostra nome, sinais vitais nem qualquer conteúdo clínico; só a reautenticação libera.</text>
+</svg>

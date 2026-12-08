@@ -1,0 +1,34 @@
+@startuml da-g03-03-desvio-telemedicina-sem-viatura
+title DA-G03-03 – Desvio para telemedicina sem viatura (UC-G03-01, FA-02; ADR-G03-05)
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam activityBackgroundColor #FFFFFF
+skinparam activityBorderColor #5F6368
+
+|G2 Despacho|
+start
+:Detecta que não há viatura disponível;
+:Não emite C2 despacho_ativo;
+:Envia sem_viatura_disponivel\n(chamado_id, motivo)\n[contrato proposto, ADR-G03-05];
+|Sistema G3|
+:Coloca o chamado na fila de regulação;
+|MedicoRegulador|
+:Seleciona o chamado na fila;
+:Informa destinatário e conteúdo da orientação;
+|Sistema G3|
+if (Destinatário e conteúdo\nestão preenchidos?) then (não)
+  :Bloqueia a gravação e indica\no campo faltante (FE-01);
+  stop
+else (sim)
+endif
+:Grava Teleorientacao\n(chamado_id, medico_id,\ndespacho_id ausente,\ndesvio_sem_viatura = verdadeiro);
+:Publica TELEORIENTACAO_REGISTRADA\nna fila de entrega (PublicacaoEvento);
+if (Chegou despacho ativo depois?) then (sim)
+  :Abre a ficha pelo C2 (RF-G03-03);
+  :Exibe as teleorientações anteriores\ndo mesmo chamado_id;
+else (não)
+  :Mantém a orientação vinculada\napenas ao chamado;
+endif
+:O G3 não cria Chamado: referencia o chamado_id de G1.\nO contrato sem_viatura_disponivel é proposto ao G2\n(ADR-G03-05); sem aceite, vale o plano B da fila de regulação;
+stop
+@enduml

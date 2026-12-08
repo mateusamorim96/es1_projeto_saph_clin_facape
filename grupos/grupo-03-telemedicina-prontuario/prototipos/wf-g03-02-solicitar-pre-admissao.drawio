@@ -1,0 +1,20 @@
+<mxfile host="app.diagrams.net" modified="2026-12-06T00:00:00.000Z" agent="SAPH-Clin G03" version="24.0.0">
+  <diagram id="wf-g03-02-solicitar-pre-admissao" name="wf-g03-02-solicitar-pre-admissao">
+    <mxGraphModel dx="1024" dy="768" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1024" pageHeight="768" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Solicitar pré-admissão" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="32" y="32" width="960" height="64" as="geometry"/></mxCell>
+        <mxCell id="3" value="Dados clínicos do resumo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="48" y="228" width="560" height="260" as="geometry"/></mxCell>
+        <mxCell id="4" value="Conferência do C3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="628" y="228" width="348" height="352" as="geometry"/></mxCell>
+        <mxCell id="5" value="Prioridade LARANJA herdada (somente leitura)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="64" y="304" width="240" height="48" as="geometry"/></mxCell>
+        <mxCell id="6" value="Necessidade SALA_VERMELHA" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="320" y="304" width="240" height="48" as="geometry"/></mxCell>
+        <mxCell id="7" value="Último sinal vital: PA 120/80, FC 82, SpO2 96%, 14:02" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="64" y="386" width="500" height="70" as="geometry"/></mxCell>
+        <mxCell id="8" value="prontuario_id, chamado_id, prioridade, necessidade, sinais_vitais, eta_hospital = 8 min" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="644" y="294" width="316" height="170" as="geometry"/></mxCell>
+        <mxCell id="9" value="Enviar C3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="48" y="600" width="300" height="64" as="geometry"/></mxCell>
+        <mxCell id="10" value="Salvar rascunho" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="364" y="600" width="244" height="64" as="geometry"/></mxCell>
+        <mxCell id="11" value="Anotação: a prioridade não é editável; sem conexão o C3 fica PENDENTE_DE_ENVIO." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="32" y="700" width="960" height="36" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+<rect x="0" y="0" width="1024" height="768" rx="2" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="16" y="16" width="992" height="736" rx="18" fill="#f5f7fa" stroke="#1f2933" stroke-width="2"/>
+<rect x="32" y="32" width="960" height="64" rx="8" fill="#e4e7eb" stroke="#9aa5b1" stroke-width="1"/>
+<text x="48" y="60" font-family="DejaVu Sans" font-size="22" fill="#1f2933" text-anchor="start" font-weight="bold">Registrar recusa de atendimento</text>
+<text x="48" y="82" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">WF-03 · três evidências e estados da recusa</text>
+<rect x="790" y="48" width="182" height="32" rx="14" fill="#1f2933" stroke="#1f2933" stroke-width="1"/><text x="881.0" y="68.0" font-family="DejaVu Sans" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">TABLET · 1024 × 768</text>
+<rect x="48" y="112" width="300" height="34" rx="14" fill="#c0392b" stroke="#c0392b" stroke-width="1"/><text x="198.0" y="133.33333333333334" font-family="DejaVu Sans" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Recusa · paciente consciente</text>
+<rect x="360" y="112" width="230" height="34" rx="14" fill="#b9770e" stroke="#b9770e" stroke-width="1"/><text x="475.0" y="133.33333333333334" font-family="DejaVu Sans" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Estado: RASCUNHO</text>
+<text x="48" y="178" font-family="DejaVu Sans" font-size="20" fill="#1f2933" text-anchor="start" font-weight="bold">Registrar recusa de atendimento</text>
+<text x="48" y="202" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Chamado C-1042 · Ficha P-77 · Equipe EQ-07</text>
+<rect x="48" y="228" width="480" height="448" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="64" y="256" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">1. Consciência e informação de riscos</text>
+<rect x="64" y="268" width="28" height="28" rx="4" fill="#ffffff" stroke="#1f2933" stroke-width="1"/>
+<text x="102" y="288" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="start">Paciente consciente e orientado</text>
+<rect x="64" y="310" width="448" height="60" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1"/>
+<text x="78" y="332" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Riscos informados ao paciente (texto livre)</text>
+<rect x="64" y="386" width="448" height="60" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1"/>
+<text x="78" y="408" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Motivo da recusa (texto livre)</text>
+<text x="64" y="480" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">2. Testemunha identificada</text>
+<rect x="64" y="492" width="216" height="44" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1"/>
+<text x="78" y="519" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Nome da testemunha</text>
+<rect x="296" y="492" width="216" height="44" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1"/>
+<text x="310" y="519" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Vínculo</text>
+<text x="64" y="576" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">3. Três evidências (RN-10)</text>
+<rect x="64" y="590" width="138" height="62" rx="6" fill="#eafaf1" stroke="#1e8449" stroke-width="1"/>
+<text x="133" y="614" font-family="DejaVu Sans" font-size="20" fill="#7b8794" text-anchor="middle" font-weight="bold">○</text>
+<text x="133" y="638" font-family="DejaVu Sans" font-size="10" fill="#1e8449" text-anchor="middle">Assinatura do paciente</text>
+<rect x="212" y="590" width="138" height="62" rx="6" fill="#eafaf1" stroke="#1e8449" stroke-width="1"/>
+<text x="281" y="614" font-family="DejaVu Sans" font-size="20" fill="#7b8794" text-anchor="middle" font-weight="bold">○</text>
+<text x="281" y="638" font-family="DejaVu Sans" font-size="10" fill="#1e8449" text-anchor="middle">Assinatura da testemunha</text>
+<rect x="360" y="590" width="138" height="62" rx="6" fill="#eafaf1" stroke="#1e8449" stroke-width="1"/>
+<text x="429" y="614" font-family="DejaVu Sans" font-size="20" fill="#7b8794" text-anchor="middle" font-weight="bold">○</text>
+<text x="429" y="638" font-family="DejaVu Sans" font-size="10" fill="#1e8449" text-anchor="middle">Ciência do regulador</text>
+<rect x="548" y="228" width="428" height="448" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="564" y="256" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Estados da recusa</text>
+<line x1="564" y1="268" x2="960" y2="268" stroke="#9aa5b1" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="564" y="292" width="168" height="40" rx="6" fill="#ffffff" stroke="#b9770e" stroke-width="2"/>
+<text x="648" y="317" font-family="DejaVu Sans" font-size="12" fill="#b9770e" text-anchor="middle" font-weight="bold">RASCUNHO</text>
+<text x="744" y="310" font-family="DejaVu Sans" font-size="12" fill="#1f2933" text-anchor="start">falta evidência</text>
+<text x="744" y="326" font-family="DejaVu Sans" font-size="11" fill="#52606d" text-anchor="start">estado + guarda no ME-G03-03</text>
+<rect x="564" y="348" width="168" height="40" rx="6" fill="#ffffff" stroke="#1e8449" stroke-width="2"/>
+<text x="648" y="373" font-family="DejaVu Sans" font-size="12" fill="#1e8449" text-anchor="middle" font-weight="bold">ASSINADA</text>
+<text x="744" y="366" font-family="DejaVu Sans" font-size="12" fill="#1f2933" text-anchor="start">três evidências · publica evento</text>
+<text x="744" y="382" font-family="DejaVu Sans" font-size="11" fill="#52606d" text-anchor="start">estado + guarda no ME-G03-03</text>
+<rect x="564" y="404" width="168" height="40" rx="6" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<text x="648" y="429" font-family="DejaVu Sans" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">NAO_ASSINADA</text>
+<text x="744" y="422" font-family="DejaVu Sans" font-size="12" fill="#1f2933" text-anchor="start">sem assinatura · sem evento</text>
+<text x="744" y="438" font-family="DejaVu Sans" font-size="11" fill="#52606d" text-anchor="start">estado + guarda no ME-G03-03</text>
+<rect x="564" y="460" width="168" height="40" rx="6" fill="#ffffff" stroke="#52606d" stroke-width="2"/>
+<text x="648" y="485" font-family="DejaVu Sans" font-size="12" fill="#52606d" text-anchor="middle" font-weight="bold">REVOGADA</text>
+<text x="744" y="478" font-family="DejaVu Sans" font-size="12" fill="#1f2933" text-anchor="start">paciente aceita o atendimento</text>
+<text x="744" y="494" font-family="DejaVu Sans" font-size="11" fill="#52606d" text-anchor="start">estado + guarda no ME-G03-03</text>
+<rect x="564" y="520" width="396" height="76" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="578" y="544" font-family="DejaVu Sans" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold">Paciente sem consciência confirmada</text>
+<text x="578" y="566" font-family="DejaVu Sans" font-size="12" fill="#c0392b" text-anchor="start">não cria recusa: o atendimento continua.</text>
+<text x="578" y="586" font-family="DejaVu Sans" font-size="12" fill="#c0392b" text-anchor="start">Recusa sem as três evidências não publica evento.</text>
+<rect x="548" y="600" width="214" height="64" rx="8" fill="#1e8449" stroke="#1e8449" stroke-width="1"/>
+<text x="655" y="639" font-family="DejaVu Sans" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">Concluir recusa</text>
+<rect x="774" y="600" width="202" height="64" rx="8" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="875" y="639" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Salvar rascunho</text>
+<rect x="32" y="700" width="960" height="36" rx="6" fill="#fff8e6" stroke="#f0c36d" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="46" y="723" font-family="DejaVu Sans" font-size="13" fill="#7a4f01" text-anchor="start">Anotação de wireframe: as três evidências são obrigatórias para ASSINADA; NAO_ASSINADA fica registrada sem evento.</text>
+</svg>

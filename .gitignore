@@ -25,3 +25,6 @@ node_modules/
 
 # Diagramas: versione a fonte E a exportacao; nao versione caches
 *.excalidraw.bak
+
+# Materiais locais de ensaio (nao versionar)
+/falas/
