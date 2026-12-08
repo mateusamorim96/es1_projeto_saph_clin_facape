@@ -1,0 +1,35 @@
+@startuml UC-G01-02_Classificar_Risco
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "MedicoRegulador" as Medico
+
+rectangle "Módulo G01 — Regulação e Triagem" {
+  usecase "UC-G01-02:\nClassificar Risco\n(Escala de Manchester)" as UC_Main
+  usecase "Notificar e aguardar\nresposta do médico" as UC_Notify
+  usecase "Monitorar tempo de\ntriagem (cronômetro)" as UC_Timer
+  usecase "Emitir evento\nchamado_classificado" as UC_Event
+
+  usecase "FA-01:\nAguardar médico\ndisponível (5s)" as FA01
+  usecase "FA-02:\nAlertar tempo\nextrapolado (> 150s)" as FA02
+}
+
+rectangle "Sistemas / Integrações" {
+  usecase "BarramentoEventosG6" as Bus
+  usecase "PainelAlertasRegulador" as Painel
+}
+
+Medico -- UC_Main
+
+UC_Main ..> UC_Notify : <<include>>
+UC_Main ..> UC_Timer : <<include>>
+UC_Main ..> UC_Event : <<include>>
+
+FA01 ..> UC_Main : <<extend>>\n[sem médico livre]
+FA02 ..> UC_Timer : <<extend>>\n[tempo > 150s]
+
+UC_Event --> Bus
+FA02 --> Painel
+
+@enduml

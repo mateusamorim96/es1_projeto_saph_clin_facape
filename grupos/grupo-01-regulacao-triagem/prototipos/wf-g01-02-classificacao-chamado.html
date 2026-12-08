@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIREG — Classificação do chamado</title>
+  <style>
+    :root {
+      --navy:#172b46; --navy2:#244b70; --bg:#f3f6fa; --surface:#fff;
+      --text:#1f2937; --muted:#64748b; --border:#e2e8f0; --blue:#2563eb;
+      --green:#15803d; --green-bg:#dcfce7; --amber:#a16207; --amber-bg:#fef3c7;
+      --red:#b91c1c;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .app{width:min(940px,calc(100% - 32px));margin:34px auto}
+    header{background:var(--navy);color:#fff;padding:24px 28px;border-radius:18px 18px 0 0}
+    .topline,.brand,.heading,.section-heading,.doctor-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{justify-content:flex-start}
+    .brand-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--navy2);font-size:23px}
+    .brand strong{display:block;font-size:17px}.brand small,.subtitle{color:#c4d3e3}
+    .demo{border:1px solid #55718e;color:#dceafe;padding:5px 10px;border-radius:20px;font-size:12px}
+    h1{font-size:25px;margin:22px 0 2px}.subtitle{font-size:13px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#e8edf4;padding:15px 20px}
+    .step{text-align:center;color:var(--muted);font-size:13px}.step b{display:block;color:#334155;font-size:12px;margin-bottom:3px}
+    .step.active b{color:var(--green)}
+    main{background:var(--surface);padding:26px 28px}
+    h2{font-size:18px;margin:0}h3{font-size:16px;margin:0}
+    .muted{color:var(--muted);font-size:13px}
+    .status{border-radius:20px;padding:4px 10px;font-size:12px;background:#e2e8f0;color:#475569;white-space:nowrap}
+    .status.ok{background:var(--green-bg);color:var(--green)}
+    .status.pending{background:var(--amber-bg);color:var(--amber)}
+    .panel{margin-top:20px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:19px}
+    .panel p{margin:5px 0 14px}
+    .doctor{display:flex;align-items:center;gap:13px;margin:15px 0}
+    .avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#dbeafe;color:#1d4ed8;font-weight:750;font-size:18px}
+    .doctor-info{flex:1}.doctor-info strong{display:block}.doctor-info small{color:var(--muted)}
+    .timer{background:#eef4fb;border:1px solid #d8e4f1;border-radius:12px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+    .timer strong{font-variant-numeric:tabular-nums;font-size:23px;letter-spacing:1px}
+    .timer small{display:block;color:var(--muted)}
+    .section{padding:22px 0;border-bottom:1px solid var(--border)}
+    .section:first-child{padding-top:20px}.section>p{margin:5px 0 15px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+    label{font-size:13px;font-weight:650}
+    input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;color:var(--text);background:#fff;font:inherit;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb20}
+    textarea{resize:vertical;min-height:105px}
+    button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:650;cursor:pointer;background:var(--blue);color:white}
+    button:hover{filter:brightness(.95)}button:disabled{opacity:.45;cursor:not-allowed}
+    button.secondary{background:#fff;color:#334155;border:1px solid #cbd5e1}
+    button.success{background:var(--green)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1}
+    .notice{padding:12px 14px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:13px;margin-top:14px}
+    .error{display:none;padding:10px 12px;margin-top:16px;border-radius:8px;color:var(--red);background:#fef2f2;font-size:13px}
+    .result{display:none;padding-top:24px}
+    .timeline{list-style:none;padding:0;margin:18px 0}
+    .timeline li{position:relative;padding:0 0 20px 34px;border-left:2px solid #cbd5e1;margin-left:10px}
+    .timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+    .timeline li:before{content:"✓";position:absolute;left:-12px;top:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--green);font-size:12px;font-weight:700}
+    .timeline p{margin:3px 0 7px}
+    .summary{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:17px;margin:16px 0}
+    .summary p{margin:6px 0;overflow-wrap:anywhere}
+    .color-chip{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+    footer{background:#f8fafc;border-top:1px solid var(--border);padding:14px 28px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-radius:0 0 18px 18px}
+    [hidden]{display:none!important}
+    @media(max-width:600px){
+      .app{width:calc(100% - 18px);margin:10px auto}header,main{padding:20px 17px}
+      .topline{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr}
+      .field.full{grid-column:auto}footer{padding:13px 17px;gap:10px;flex-wrap:wrap}h1{font-size:22px}
+      .timer{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="topline">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✚</div>
+        <div><strong>SIREG</strong><small>Sistema de Regulação Médica</small></div>
+      </div>
+      <span class="demo">Ambiente de demonstração</span>
+    </div>
+    <h1>Classificar chamado</h1>
+    <div class="subtitle">Módulo G01 · Classificação médica</div>
+  </header>
+
+  <nav class="steps" aria-label="Etapas da classificação">
+    <div class="step active"><b>01</b>Designação médica</div>
+    <div class="step active"><b>02</b>Análise do chamado</div>
+    <div class="step active"><b>03</b>Classificação</div>
+  </nav>
+
+  <main>
+    <div class="section-heading">
+      <h2>Atendimento para classificação</h2>
+      <span class="status" id="overall-status">Aguardando médico</span>
+    </div>
+
+    <section class="panel" id="assignment-panel">
+      <div class="section-heading">
+        <h3>1. Médico regulador disponível</h3>
+        <span class="status ok">Disponível</span>
+      </div>
+      <p class="muted">O sistema seleciona um médico regulador disponível para assumir a classificação.</p>
+      <div class="doctor">
+        <div class="avatar" aria-hidden="true">MR</div>
+        <div class="doctor-info">
+          <strong id="doctor-name">Dra. Marina Ribeiro</strong>
+          <small>Médica reguladora · Disponível</small>
+        </div>
+        <span class="status ok" id="doctor-status">Disponível</span>
+      </div>
+      <div id="notify-area">
+        <button id="notify-button" type="button">Notificar médico</button>
+        <div class="notice" id="notification-message" hidden>Notificação enviada. Aguardando resposta do médico regulador.</div>
+        <div class="actions" id="response-actions" hidden>
+          <button class="success" id="accept-button" type="button">Aceitar classificação</button>
+          <button class="secondary" id="decline-button" type="button">Recusar notificação</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="classification-area" hidden>
+      <div class="timer">
+        <div><small>Cronômetro da classificação</small><span class="muted" id="timer-state">Em andamento</span></div>
+        <strong id="timer">00:00:00</strong>
+      </div>
+
+      <section class="section">
+        <div class="section-heading">
+          <h3>2. Identificação da classificação</h3>
+          <span class="status ok">Registrada</span>
+        </div>
+        <p class="muted">O sistema gera um identificador único e registra o médico responsável.</p>
+        <div class="fields">
+          <div class="field">
+            <label for="classification-id">Identificador da classificação</label>
+            <input id="classification-id" readonly>
+          </div>
+          <div class="field">
+            <label for="responsible-doctor">Médico regulador responsável</label>
+            <input id="responsible-doctor" readonly>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <h3>3. Análise das informações do chamado</h3>
+          <span class="status ok">Disponível para análise</span>
+        </div>
+        <p class="muted">O médico regulador consulta as informações registradas pelo TASI.</p>
+        <div class="panel" style="margin-top:12px">
+          <h3>Resumo do chamado</h3>
+          <p class="muted">Área demonstrativa: em uma aplicação integrada, estes dados viriam do chamado encaminhado.</p>
+          <div class="fields">
+            <div class="field"><label>Solicitante</label><input value="Chamado de demonstração" readonly></div>
+            <div class="field"><label>Origem</label><input value="Atendimento inicial — TASI" readonly></div>
+            <div class="field full"><label>Queixa principal</label><textarea readonly>Informações do chamado aguardando integração com o módulo de registro.</textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <form id="classification-form">
+        <section class="section">
+          <div class="section-heading">
+            <h3>4. Registrar classificação por cor</h3>
+            <span class="status pending" id="color-status">Pendente</span>
+          </div>
+          <p class="muted">O médico regulador seleciona a cor conforme o protocolo de classificação adotado pelo serviço.</p>
+          <div class="field">
+            <label for="color">Classificação *</label>
+            <select id="color" required>
+              <option value="">Selecione a cor da classificação</option>
+              <option value="Vermelho">Vermelho — Emergência</option>
+              <option value="Laranja">Laranja — Muito urgente</option>
+              <option value="Amarelo">Amarelo — Urgente</option>
+              <option value="Verde">Verde — Pouco urgente</option>
+              <option value="Azul">Azul — Não urgente</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h3>5. Justificativa da classificação</h3>
+            <span class="status pending" id="justification-status">Pendente</span>
+          </div>
+          <p class="muted">O médico registra a justificativa que fundamenta a cor selecionada.</p>
+          <div class="field">
+            <label for="justification">Justificativa *</label>
+            <textarea id="justification" required placeholder="Descreva os critérios e informações que justificam a classificação..."></textarea>
+          </div>
+        </section>
+        <div class="error" id="error-message" role="alert"></div>
+        <div class="actions">
+          <button class="success" type="submit">Finalizar classificação ✓</button>
+        </div>
+        <p class="muted" style="text-align:center">A finalização registra a data, encerra o cronômetro, libera o médico e emite o evento chamado_classificado (simulação).</p>
+      </form>
+    </section>
+
+    <section class="result" id="result-panel" aria-live="polite">
+      <h2>Classificação finalizada</h2>
+      <ol class="timeline">
+        <li><h3>Data da classificação registrada</h3><p class="muted" id="finished-date"></p><span class="status ok">Concluído</span></li>
+        <li><h3>Classificação finalizada</h3><p class="muted">A cor e sua justificativa foram registradas.</p><span class="status ok">Concluído</span></li>
+        <li><h3>Médico regulador liberado</h3><p class="muted">O médico volta a ficar disponível para uma nova classificação.</p><span class="status ok">Disponível</span></li>
+        <li><h3>Evento emitido</h3><p class="muted"><code>chamado_classificado</code></p><span class="status ok">Emitido (simulação)</span></li>
+        <li><h3>Cronômetro encerrado</h3><p class="muted">Tempo total: <strong id="final-time"></strong></p><span class="status ok">Concluído</span></li>
+      </ol>
+      <div class="summary">
+        <h3>Resumo da classificação</h3>
+        <p><strong>ID:</strong> <span id="result-id"></span></p>
+        <p><strong>Médico responsável:</strong> <span id="result-doctor"></span></p>
+        <p><strong>Cor:</strong> <span id="result-color"></span></p>
+        <p><strong>Justificativa:</strong> <span id="result-justification"></span></p>
+      </div>
+      <button class="secondary" id="restart-button" type="button">Nova classificação de demonstração</button>
+    </section>
+  </main>
+  <footer><span>SIREG · Protótipo de interface</span><span>Módulo G01</span></footer>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let notificationSent = false;
+  let startedAt = null;
+  let timerInterval = null;
+  let elapsedSeconds = 0;
+
+  function formatTime(total) {
+    const h = String(Math.floor(total / 3600)).padStart(2, '0');
+    const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+    const s = String(total % 60).padStart(2, '0');
+    return `${h}:${m}:${s}`;
+  }
+
+  function startTimer() {
+    startedAt = Date.now();
+    timerInterval = setInterval(() => {
+      elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
+      $('timer').textContent = formatTime(elapsedSeconds);
+    }, 1000);
+  }
+
+  $('notify-button').addEventListener('click', () => {
+    notificationSent = true;
+    $('notify-button').disabled = true;
+    $('notification-message').hidden = false;
+    $('response-actions').hidden = false;
+    $('overall-status').textContent = 'Aguardando resposta';
+  });
+
+  $('decline-button').addEventListener('click', () => {
+    $('notification-message').textContent = 'O médico recusou a notificação. O sistema deverá selecionar outro profissional disponível.';
+    $('response-actions').hidden = true;
+    $('notify-button').disabled = false;
+    $('notification-message').hidden = false;
+    $('overall-status').textContent = 'Aguardando novo médico';
+    notificationSent = false;
+  });
+
+  $('accept-button').addEventListener('click', () => {
+    if (!notificationSent) return;
+    $('assignment-panel').hidden = true;
+    $('classification-area').hidden = false;
+    $('overall-status').textContent = 'Classificação em andamento';
+    $('overall-status').className = 'status pending';
+    $('doctor-status').textContent = 'Em atendimento';
+    $('doctor-status').className = 'status pending';
+
+    const id = 'CLASS-' + new Date().getFullYear() + '-' +
+      Math.random().toString(36).slice(2, 8).toUpperCase();
+    $('classification-id').value = id;
+    $('responsible-doctor').value = $('doctor-name').textContent;
+    startTimer();
+  });
+
+  $('color').addEventListener('change', () => {
+    const done = Boolean($('color').value);
+    $('color-status').textContent = done ? 'Registrada' : 'Pendente';
+    $('color-status').className = done ? 'status ok' : 'status pending';
+  });
+  $('justification').addEventListener('input', () => {
+    const done = Boolean($('justification').value.trim());
+    $('justification-status').textContent = done ? 'Registrada' : 'Pendente';
+    $('justification-status').className = done ? 'status ok' : 'status pending';
+  });
+
+  $('classification-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!$('classification-form').reportValidity()) return;
+
+    clearInterval(timerInterval);
+    elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
+    const now = new Date();
+
+    $('finished-date').textContent = now.toLocaleString('pt-BR');
+    $('final-time').textContent = formatTime(elapsedSeconds);
+    $('result-id').textContent = $('classification-id').value;
+    $('result-doctor').textContent = $('responsible-doctor').value;
+    $('result-color').textContent = $('color').value;
+    $('result-justification').textContent = $('justification').value;
+
+    $('classification-area').hidden = true;
+    $('result-panel').style.display = 'block';
+    $('overall-status').textContent = 'Classificação concluída';
+    $('overall-status').className = 'status ok';
+  });
+
+  $('restart-button').addEventListener('click', () => {
+    clearInterval(timerInterval);
+    notificationSent = false;
+    startedAt = null;
+    elapsedSeconds = 0;
+    $('classification-form').reset();
+    $('timer').textContent = '00:00:00';
+    $('timer-state').textContent = 'Em andamento';
+    $('classification-area').hidden = true;
+    $('result-panel').style.display = 'none';
+    $('assignment-panel').hidden = false;
+    $('notify-button').disabled = false;
+    $('notification-message').hidden = true;
+    $('response-actions').hidden = true;
+    $('overall-status').textContent = 'Aguardando médico';
+    $('overall-status').className = 'status';
+    $('doctor-status').textContent = 'Disponível';
+    $('doctor-status').className = 'status ok';
+    $('color-status').textContent = 'Pendente';
+    $('color-status').className = 'status pending';
+    $('justification-status').textContent = 'Pendente';
+    $('justification-status').className = 'status pending';
+  });
+</script>
+</body>
+</html>

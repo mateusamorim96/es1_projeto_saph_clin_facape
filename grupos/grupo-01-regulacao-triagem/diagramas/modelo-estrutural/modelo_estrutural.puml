@@ -1,0 +1,67 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum StatusChamado {
+  ABERTO
+  EM_TRIAGEM
+  VIATURA_DESPACHADA
+  EM_ATENDIMENTO
+  ENCERRADO
+  CANCELADO
+}
+
+class Chamado {
+  idChamado: int
+  dataHoraAbertura: DateTime
+  localizacao: String
+  queixaPrincipal: String
+  status: StatusChamado
+  motivoCancelamento: String
+  dataHoraCancelamento: DateTime
+  cancelar(motivo, responsavel)
+}
+
+class Solicitante {
+  idSolicitante: int
+  nome: String
+  telefone: String
+}
+
+class Triagem {
+  idTriagem: int
+  dataHora: DateTime
+  justificativa: String
+  tipoTriagem: String
+}
+
+class ClassificacaoRisco {
+  idClassificacao: int
+  nivel: String
+  cor: String
+  descricao: String
+}
+
+abstract class ProfissionalRegulacao {
+  idProfissional: int
+  nome: String
+}
+
+class TASI
+class MedicoRegulador {
+  crm: String
+}
+
+ProfissionalRegulacao <|-- TASI
+ProfissionalRegulacao <|-- MedicoRegulador
+
+Solicitante "1" -- "0..*" Chamado : realiza
+TASI "1" -- "0..*" Chamado : abre
+Chamado "1" -- "0..*" Triagem : possui histórico
+Triagem "0..*" -- "1" ClassificacaoRisco : recebe
+MedicoRegulador "1" -- "0..*" Triagem : realiza
+Chamado "0..*" -- "0..1" ProfissionalRegulacao : cancelado por
+
+Chamado "0..*" -- "0..1" Chamado : duplicado de
+Chamado --> StatusChamado
+
+@enduml

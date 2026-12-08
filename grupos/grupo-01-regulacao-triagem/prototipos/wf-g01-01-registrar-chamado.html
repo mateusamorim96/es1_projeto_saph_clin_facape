@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIREG — Registrar chamado</title>
+  <style>
+    :root {
+      --navy: #172b46;
+      --navy-2: #244b70;
+      --bg: #f3f6fa;
+      --surface: #fff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #a16207;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .app { width: min(900px, calc(100% - 32px)); margin: 36px auto; }
+    .top {
+      color: white; background: var(--navy); padding: 24px 28px;
+      border-radius: 18px 18px 0 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 12px; background: var(--navy-2); font-size: 23px;
+    }
+    .brand strong { display: block; font-size: 17px; }
+    .brand small, .subtitle { color: #c4d3e3; }
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .demo {
+      border: 1px solid #55718e; color: #dceafe; padding: 5px 10px;
+      border-radius: 20px; font-size: 12px;
+    }
+    h1 { font-size: 25px; margin: 22px 0 2px; }
+    .subtitle { font-size: 13px; }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: #e8edf4; padding: 15px 20px;
+    }
+    .step { text-align: center; color: var(--muted); font-size: 13px; }
+    .step b { display: block; color: #334155; font-size: 12px; margin-bottom: 3px; }
+    .step.active b { color: var(--success); }
+    main { background: var(--surface); padding: 26px 28px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    h2 { font-size: 18px; margin: 0; }
+    h3 { font-size: 16px; margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .status {
+      border-radius: 20px; padding: 4px 10px; font-size: 12px;
+      background: #e2e8f0; color: #475569; white-space: nowrap;
+    }
+    .status.ok { background: var(--success-bg); color: var(--success); }
+    .status.pending { background: var(--warning-bg); color: var(--warning); }
+    .intro {
+      margin-top: 20px; background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+    }
+    .intro .symbol { font-size: 27px; margin-bottom: 8px; }
+    .intro p { color: var(--muted); margin: 5px 0 18px; }
+    .form-section { padding: 22px 0; border-bottom: 1px solid var(--border); }
+    .form-section:first-child { padding-top: 20px; }
+    .form-section > p { margin: 5px 0 16px; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 650; }
+    input, textarea {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 11px 12px; color: var(--text); background: white;
+      font: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #2563eb20; }
+    textarea { resize: vertical; min-height: 88px; }
+    button {
+      border: 0; border-radius: 9px; padding: 11px 17px; font: inherit;
+      font-weight: 650; cursor: pointer; background: var(--primary); color: white;
+    }
+    button:hover { filter: brightness(.95); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.secondary { background: white; color: #334155; border: 1px solid #cbd5e1; }
+    .actions { margin-top: 22px; }
+    .actions button { width: 100%; }
+    .error {
+      display: none; padding: 10px 12px; margin-top: 16px; border-radius: 8px;
+      color: var(--danger); background: #fef2f2; font-size: 13px;
+    }
+    .result { display: none; padding-top: 24px; }
+    .timeline { list-style: none; padding: 0; margin: 18px 0; }
+    .timeline li { position: relative; padding: 0 0 20px 34px; border-left: 2px solid #cbd5e1; margin-left: 10px; }
+    .timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .timeline li::before {
+      content: "✓"; position: absolute; left: -12px; top: 0; width: 22px; height: 22px;
+      display: grid; place-items: center; border-radius: 50%; color: white;
+      background: var(--success); font-size: 12px; font-weight: 700;
+    }
+    .timeline p { margin: 3px 0 7px; }
+    .summary {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 17px; margin: 16px 0;
+    }
+    .summary p { margin: 6px 0; overflow-wrap: anywhere; }
+    footer {
+      background: #f8fafc; border-top: 1px solid var(--border); padding: 14px 28px;
+      display: flex; justify-content: space-between; color: var(--muted); font-size: 12px;
+      border-radius: 0 0 18px 18px;
+    }
+    @media (max-width: 600px) {
+      .app { width: min(100% - 18px, 900px); margin: 10px auto; }
+      .top, main { padding: 20px 17px; }
+      .topline { align-items: flex-start; flex-direction: column; }
+      .fields { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      footer { padding: 13px 17px; gap: 10px; flex-wrap: wrap; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="topline">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">✚</div>
+          <div><strong>SIREG</strong><small>Sistema de Regulação Médica</small></div>
+        </div>
+        <span class="demo">Ambiente de demonstração</span>
+      </div>
+      <h1>Registrar chamado</h1>
+      <div class="subtitle">Módulo G01 · Atendimento inicial</div>
+    </header>
+
+    <nav class="steps" aria-label="Etapas do chamado">
+      <div class="step active"><b>01</b>Identificação</div>
+      <div class="step active"><b>02</b>Localização</div>
+      <div class="step active"><b>03</b>Queixa principal</div>
+    </nav>
+
+    <main>
+      <div class="section-heading">
+        <h2>Dados do atendimento</h2>
+        <span class="status" id="overall-status">Não iniciado</span>
+      </div>
+
+      <section class="intro" id="start-panel">
+        <div class="symbol" aria-hidden="true">▤</div>
+        <h3>Novo atendimento</h3>
+        <p>Inicie um chamado para começar o registro das informações do solicitante.</p>
+        <button id="start-button" type="button">Iniciar chamado →</button>
+      </section>
+
+      <form id="call-form" hidden>
+        <section class="form-section">
+          <div class="section-heading">
+            <h3>1. Identidade do solicitante</h3>
+            <span class="status pending" id="identity-status">Pendente</span>
+          </div>
+          <p class="muted">O TASI solicita e registra os dados de identificação.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="name">Nome completo *</label>
+              <input id="name" name="name" autocomplete="name" required placeholder="Nome do solicitante">
+            </div>
+            <div class="field">
+              <label for="document">CPF ou documento *</label>
+              <input id="document" name="document" required placeholder="Documento de identificação">
+            </div>
+            <div class="field">
+              <label for="phone">Telefone para contato</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <h3>2. Localização do solicitante</h3>
+            <span class="status pending" id="location-status">Pendente</span>
+          </div>
+          <p class="muted">O TASI solicita e registra onde o atendimento é necessário.</p>
+          <div class="fields">
+            <div class="field full">
+              <label for="location">Endereço ou localização *</label>
+              <textarea id="location" name="location" required placeholder="Rua, número, bairro, cidade..."></textarea>
+            </div>
+            <div class="field full">
+              <label for="reference">Ponto de referência</label>
+              <input id="reference" name="reference" placeholder="Ex.: próximo à praça central">
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <h3>3. Queixa principal</h3>
+            <span class="status pending" id="complaint-status">Pendente</span>
+          </div>
+          <p class="muted">O TASI registra a descrição da queixa apresentada pelo solicitante.</p>
+          <div class="field">
+            <label for="complaint">Descrição da queixa *</label>
+            <textarea id="complaint" name="complaint" required placeholder="Descreva a queixa principal informada pelo solicitante..."></textarea>
+          </div>
+        </section>
+
+        <div class="error" id="error-message" role="alert"></div>
+        <div class="actions">
+          <button id="finish-button" type="submit">Finalizar criação do chamado ✓</button>
+          <p class="muted" style="text-align:center">* Campos obrigatórios para concluir o registro.</p>
+        </div>
+      </form>
+
+      <section class="result" id="result-panel" aria-live="polite">
+        <h2>Processamento do chamado</h2>
+        <ol class="timeline">
+          <li>
+            <h3>Cronômetro encerrado</h3>
+            <p class="muted">O sistema registra o horário de finalização do atendimento inicial.</p>
+            <span class="status ok">Concluído</span>
+          </li>
+          <li>
+            <h3>Verificação de duplicidade</h3>
+            <p class="muted">Verificação simulada com base na identidade, localização e queixa principal.</p>
+            <span class="status ok" id="duplicate-status">Verificação concluída</span>
+          </li>
+          <li>
+            <h3>Encaminhamento para classificação</h3>
+            <p class="muted">O chamado está pronto para ser recebido pelo processo de classificação médica.</p>
+            <span class="status ok">Encaminhado (simulação)</span>
+          </li>
+        </ol>
+        <div class="summary">
+          <h3>✓ Chamado finalizado</h3>
+          <p class="muted">O registro foi concluído no protótipo e está pronto para classificação.</p>
+          <p><strong>Identificação:</strong> <span id="summary-name"></span></p>
+          <p><strong>Documento:</strong> <span id="summary-document"></span></p>
+          <p><strong>Localização:</strong> <span id="summary-location"></span></p>
+          <p><strong>Queixa:</strong> <span id="summary-complaint"></span></p>
+        </div>
+        <button class="secondary" id="new-button" type="button">Novo chamado</button>
+      </section>
+    </main>
+
+    <footer>
+      <span>SIREG · Protótipo de interface</span>
+      <span>Módulo G01</span>
+    </footer>
+  </div>
+
+  <script>
+    const startPanel = document.getElementById('start-panel');
+    const form = document.getElementById('call-form');
+    const resultPanel = document.getElementById('result-panel');
+    const overallStatus = document.getElementById('overall-status');
+    const errorMessage = document.getElementById('error-message');
+
+    document.getElementById('start-button').addEventListener('click', () => {
+      startPanel.hidden = true;
+      form.hidden = false;
+      overallStatus.textContent = 'Em preenchimento';
+      overallStatus.className = 'status';
+      // O cronômetro real pode ser iniciado aqui.
+    });
+
+    function updateFieldStatus() {
+      const identityDone = document.getElementById('name').value.trim() &&
+                           document.getElementById('document').value.trim();
+      const locationDone = document.getElementById('location').value.trim();
+      const complaintDone = document.getElementById('complaint').value.trim();
+
+      setStatus('identity-status', identityDone);
+      setStatus('location-status', locationDone);
+      setStatus('complaint-status', complaintDone);
+    }
+
+    function setStatus(id, done) {
+      const element = document.getElementById(id);
+      element.textContent = done ? 'Registrado' : 'Pendente';
+      element.className = done ? 'status ok' : 'status pending';
+    }
+
+    form.addEventListener('input', updateFieldStatus);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      document.getElementById('summary-name').textContent = data.get('name');
+      document.getElementById('summary-document').textContent = data.get('document');
+      document.getElementById('summary-location').textContent = data.get('location');
+      document.getElementById('summary-complaint').textContent = data.get('complaint');
+
+      // Simulação: não consulta banco de dados nem identifica duplicidades reais.
+      document.getElementById('duplicate-status').textContent = 'Verificação concluída (simulação)';
+      form.hidden = true;
+      resultPanel.style.display = 'block';
+      overallStatus.textContent = 'Concluído';
+      overallStatus.className = 'status ok';
+      errorMessage.style.display = 'none';
+    });
+
+    document.getElementById('new-button').addEventListener('click', () => {
+      form.reset();
+      updateFieldStatus();
+      resultPanel.style.display = 'none';
+      startPanel.hidden = false;
+      overallStatus.textContent = 'Não iniciado';
+      overallStatus.className = 'status';
+    });
+  </script>
+</body>
+</html>

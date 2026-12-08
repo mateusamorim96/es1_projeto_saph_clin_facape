@@ -1,0 +1,60 @@
+@startuml
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Solicitante" as SOL
+actor "TASI" as TASI
+
+rectangle "Informações solicitadas" {
+    usecase "identidade" as F1
+    usecase "localização" as F2
+    usecase "queixa" as F3
+}
+
+rectangle "Sistema" {
+
+    usecase "Iniciar chamado" as I1
+    usecase "Iniciar cronômetro" as I2
+
+    usecase "Registrar identidade" as R1
+    usecase "Registrar localização" as R2
+    usecase "Registrar queixa" as R3
+
+    usecase "Finalizar chamado" as I3
+    usecase "Finalizar cronômetro" as I4
+    usecase "Verificar duplicidade" as I5
+
+}
+usecase "Cancelar chamado" as I6
+usecase "emitir aviso de demora" as I7
+
+
+SOL --> F1
+SOL --> F2
+SOL --> F3
+
+F1 --> TASI
+F2 --> TASI
+F3 --> TASI
+
+TASI --> R1
+TASI --> R2
+TASI --> R3
+
+TASI --> I1
+I1 --> I2
+
+TASI --> I3
+I3 --> I4
+I3 --> I5
+
+
+I5 ..> I6 : <<extend>>
+
+I4 ..> I7 : <<extend>>
+I7 --> TASI
+
+@enduml
