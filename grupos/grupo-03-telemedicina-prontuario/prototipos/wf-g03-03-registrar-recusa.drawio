@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net" modified="2026-12-06T00:00:00.000Z" agent="SAPH-Clin G03" version="24.0.0">
+  <diagram id="wf-g03-03-registrar-recusa" name="wf-g03-03-registrar-recusa">
+    <mxGraphModel dx="1024" dy="768" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1024" pageHeight="768" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Registrar recusa de atendimento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="32" y="32" width="960" height="64" as="geometry"/></mxCell>
+        <mxCell id="3" value="Consciência, riscos, motivo e testemunha" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="48" y="228" width="480" height="448" as="geometry"/></mxCell>
+        <mxCell id="4" value="Estados da recusa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="548" y="228" width="428" height="448" as="geometry"/></mxCell>
+        <mxCell id="5" value="Três evidências: assinatura do paciente, assinatura da testemunha e ciência do regulador" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="64" y="576" width="448" height="76" as="geometry"/></mxCell>
+        <mxCell id="6" value="RASCUNHO: falta evidência. ASSINADA: publica evento. NAO_ASSINADA: sem evento. REVOGADA: paciente aceita." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="564" y="292" width="396" height="220" as="geometry"/></mxCell>
+        <mxCell id="7" value="Concluir recusa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="548" y="600" width="214" height="64" as="geometry"/></mxCell>
+        <mxCell id="8" value="Salvar rascunho" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#52606d;fontFamily=DejaVu Sans;fontSize=12;" vertex="1" parent="1"><mxGeometry x="774" y="600" width="202" height="64" as="geometry"/></mxCell>
+        <mxCell id="9" value="Anotação: as três evidências são obrigatórias para ASSINADA; RN-10." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=14;" vertex="1" parent="1"><mxGeometry x="32" y="700" width="960" height="36" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

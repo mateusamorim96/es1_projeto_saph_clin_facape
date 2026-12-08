@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+<rect x="0" y="0" width="1024" height="768" rx="2" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="16" y="16" width="992" height="736" rx="18" fill="#f5f7fa" stroke="#1f2933" stroke-width="2"/>
+<rect x="32" y="32" width="960" height="64" rx="8" fill="#e4e7eb" stroke="#9aa5b1" stroke-width="1"/>
+<text x="48" y="60" font-family="DejaVu Sans" font-size="22" fill="#1f2933" text-anchor="start" font-weight="bold">Solicitar pré-admissão</text>
+<text x="48" y="82" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">WF-02 · resumo clínico e envio do C3 ao módulo de leitos</text>
+<rect x="790" y="48" width="182" height="32" rx="14" fill="#1f2933" stroke="#1f2933" stroke-width="1"/><text x="881.0" y="68.0" font-family="DejaVu Sans" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">TABLET · 1024 × 768</text>
+<rect x="48" y="112" width="360" height="34" rx="14" fill="#52606d" stroke="#52606d" stroke-width="1"/><text x="228.0" y="133.33333333333334" font-family="DejaVu Sans" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Pré-admissão · rascunho</text>
+<rect x="420" y="112" width="300" height="34" rx="14" fill="#52606d" stroke="#52606d" stroke-width="1"/><text x="570.0" y="133.0" font-family="DejaVu Sans" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Ficha em EM_PREENCHIMENTO</text>
+<text x="48" y="178" font-family="DejaVu Sans" font-size="18" fill="#1f2933" text-anchor="start" font-weight="bold">Resumo enviado ao G4 (contrato C3)</text>
+<text x="48" y="202" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Chamado C-1042 · Despacho D-88 · Prontuário P-77</text>
+<rect x="48" y="228" width="560" height="260" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="64" y="256" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Dados clínicos do resumo</text>
+<line x1="64" y1="268" x2="592" y2="268" stroke="#9aa5b1" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="64" y="294" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Prioridade</text>
+<rect x="64" y="304" width="240" height="48" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1"/>
+<text x="80" y="334" font-family="DejaVu Sans" font-size="15" fill="#c0392b" text-anchor="start" font-weight="bold">LARANJA 🔒 herdada</text>
+<text x="320" y="294" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Necessidade de leito</text>
+<rect x="320" y="304" width="240" height="48" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="336" y="334" font-family="DejaVu Sans" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold">SALA_VERMELHA</text>
+<text x="64" y="386" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Último sinal vital</text>
+<text x="64" y="410" font-family="DejaVu Sans" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold">PA 120/80 · FC 82 · SpO₂ 96% · 14:02</text>
+<text x="64" y="446" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Procedimentos e fármacos</text>
+<text x="64" y="470" font-family="DejaVu Sans" font-size="13" fill="#1f2933" text-anchor="start">1 procedimento · 1 fármaco (lote L-2026-07)</text>
+<rect x="48" y="504" width="560" height="76" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="64" y="530" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">ETA ao hospital</text>
+<rect x="64" y="540" width="160" height="30" rx="4" fill="#ffffff" stroke="#1f2933" stroke-width="1"/>
+<text x="78" y="561" font-family="DejaVu Sans" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold">8 min</text>
+<text x="248" y="530" font-family="DejaVu Sans" font-size="13" fill="#52606d" text-anchor="start">Validação antes do envio</text>
+<text x="248" y="552" font-family="DejaVu Sans" font-size="13" fill="#1e8449" text-anchor="start">✓ sinais vitais   ✓ prioridade   ✓ necessidade   ✓ ETA</text>
+<rect x="628" y="228" width="348" height="352" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<text x="644" y="256" font-family="DejaVu Sans" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Conferência do C3</text>
+<line x1="644" y1="268" x2="960" y2="268" stroke="#9aa5b1" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="644" y="294" font-family="DejaVu Sans" font-size="13" fill="#1e8449" text-anchor="start">✓ prontuario_id = P-77</text>
+<text x="644" y="322" font-family="DejaVu Sans" font-size="13" fill="#1e8449" text-anchor="start">✓ chamado_id = C-1042</text>
+<text x="644" y="350" font-family="DejaVu Sans" font-size="13" fill="#1e8449" text-anchor="start">✓ prioridade = LARANJA (cópia)</text>
+<text x="644" y="378" font-family="DejaVu Sans" font-size="13" fill="#1e8449" text-anchor="start">✓ necessidade = SALA_VERMELHA</text>
+<text x="644" y="406" font-family="DejaVu Sans" font-size="13" fill="#1e8449" text-anchor="start">✓ sinais_vitais = último registro</text>
+<text x="644" y="434" font-family="DejaVu Sans" font-size="13" fill="#1e8449" text-anchor="start">✓ eta_hospital = 8 min</text>
+<rect x="644" y="474" width="316" height="64" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="658" y="498" font-family="DejaVu Sans" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold">Se faltar campo, o envio é bloqueado</text>
+<text x="658" y="520" font-family="DejaVu Sans" font-size="12" fill="#c0392b" text-anchor="start">e o campo é indicado (CT-G03-02).</text>
+<rect x="48" y="600" width="300" height="64" rx="8" fill="#1e8449" stroke="#1e8449" stroke-width="1"/>
+<text x="198" y="639" font-family="DejaVu Sans" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">Enviar C3</text>
+<rect x="364" y="600" width="244" height="64" rx="8" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="486" y="639" font-family="DejaVu Sans" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold">Salvar rascunho</text>
+<text x="628" y="622" font-family="DejaVu Sans" font-size="12" fill="#b9770e" text-anchor="start">Sem conexão: o C3 fica em PENDENTE_DE_ENVIO</text>
+<text x="628" y="642" font-family="DejaVu Sans" font-size="12" fill="#b9770e" text-anchor="start">e é reenviado com o mesmo evento_id.</text>
+<rect x="32" y="700" width="960" height="36" rx="6" fill="#fff8e6" stroke="#f0c36d" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="46" y="723" font-family="DejaVu Sans" font-size="13" fill="#7a4f01" text-anchor="start">Anotação de wireframe: a prioridade não é editável; o resumo mostra os seis campos do C3 antes do envio.</text>
+</svg>
